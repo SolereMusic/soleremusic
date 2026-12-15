@@ -1,0 +1,81 @@
+---
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Solere — Official website',
+  description = 'Music composer and live performer',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    /* Tokens extraits du site Framer */
+    --solere-blush: #fff4f2;
+    --solere-ink-dark: #0b0d10;
+    --solere-muted: #ababab;
+    --solere-overlay-dark: #120b0b59;
+    --solere-glass-light: #ffffff1a;
+
+    /* Rôles sémantiques (à inverser si votre page est sombre) */
+    --bg: var(--solere-blush);
+    --surface: var(--solere-blush);
+    --text: var(--solere-ink-dark);
+    --text-muted: var(--solere-muted);
+    --border: color-mix(in srgb, var(--text) 16%, transparent);
+    --accent: var(--text);
+    --accent-contrast: var(--bg);
+
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --container-max: 72rem;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  img,
+  picture,
+  svg,
+  iframe {
+    display: block;
+    max-width: 100%;
+  }
+
+  a {
+    color: inherit;
+  }
+</style>

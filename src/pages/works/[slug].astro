@@ -1,0 +1,55 @@
+---
+// Extrait de src/pages/works/[slug].astro
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+
+export async function getStaticPaths() {
+  const works = await getCollection('works');
+  return works.map((work) => ({
+    params: { slug: work.id },
+    props: { work },
+  }));
+}
+
+const { work } = Astro.props;
+const { Content } = await render(work);
+const d = work.data;
+---
+
+<Layout title={`${d.title} — Compositions`}>
+  <article>
+    {d.cover && <img src={d.cover} alt={d.title} />}
+    <h1>{d.title}</h1>
+    {d.description && <p>{d.description}</p>}
+
+    <section>
+      <h2>Note d'intention</h2>
+      <Content />
+    </section>
+
+    <dl>
+      {d.duration && <><dt>Durée</dt><dd>{d.duration}</dd></>}
+      {d.premiereVenue && <><dt>Lieu de création</dt><dd>{d.premiereVenue}</dd></>}
+      {d.premiereDate && <><dt>Date de création</dt><dd>{d.premiereDate}</dd></>}
+      <dt>Effectif instrumental</dt><dd>{d.instrumentation}</dd>
+      {d.performers && <><dt>Interprètes</dt><dd>{d.performers}</dd></>}
+      {d.commission && <><dt>Commande</dt><dd>{d.commission}</dd></>}
+    </dl>
+
+    {d.scoreUrl && (
+      <a href={d.scoreUrl} download>Télécharger la partition (PDF)</a>
+    )}
+
+    {d.audioEmbedUrl && (
+      <iframe src={d.audioEmbedUrl} title={`Audio — ${d.title}`} loading="lazy" />
+    )}
+
+    {!d.audioEmbedUrl && d.audioFileUrl && (
+      <audio controls preload="none" src={d.audioFileUrl}></audio>
+    )}
+
+    {d.videoEmbedUrl && (
+      <iframe src={d.videoEmbedUrl} title={`Vidéo — ${d.title}`} loading="lazy" />
+    )}
+  </article>
+</Layout>

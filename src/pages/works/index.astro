@@ -1,0 +1,157 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+
+const works = await getCollection('works');
+
+// Tri du plus récent au plus ancien
+const sortedWorks = works.sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+
+// Liste unique des catégories pour les filtres
+const categories = [
+  ...new Set(sortedWorks.flatMap((work) => work.data.categories)),
+].sort((a, b) => a.localeCompare(b, 'fr'));
+---
+
+<Layout title="Compositions — Solere">
+  <section class="works-page">
+    <h1>Compositions</h1>
+
+    {categories.length > 0 && (
+      <nav class="works-filters" aria-label="Filtrer par catégorie">
+        <button type="button" class="filter-btn is-active" data-filter="all">
+          Toutes
+        </button>
+        {categories.map((category) => (
+          <button type="button" class="filter-btn" data-filter={category}>
+            {category}
+          </button>
+        ))}
+      </nav>
+    )}
+
+    <ul class="works-list" id="works-list">
+      {sortedWorks.map((work) => {
+        const { title, date, categories: workCategories } = work.data;
+        const formattedDate = date.toLocaleDateString('fr-FR', {
+          year: 'numeric',
+          month: 'long',
+          day: 'numeric',
+        });
+
+        return (
+          <li class="work-item" data-categories={workCategories.join('|')}>
+            <a class="work-link" href={`/works/${work.id}`}>
+              <span class="work-title">{title}</span>
+              <time class="work-date" datetime={date.toISOString()}>
+                {formattedDate}
+              </time>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+
+    <p class="works-empty" id="works-empty" hidden>
+      Aucune pièce dans cette catégorie.
+    </p>
+  </section>
+</Layout>
+
+<script>
+  function initWorksFilter() {
+    const buttons = document.querySelectorAll<HTMLButtonElement>('.works-filters .filter-btn');
+    const items = document.querySelectorAll<HTMLLIElement>('#works-list .work-item');
+    const emptyMessage = document.getElementById('works-empty');
+
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const selected = button.dataset.filter ?? 'all';
+
+        buttons.forEach((btn) => {
+          btn.classList.toggle('is-active', btn === button);
+        });
+
+        let visibleCount = 0;
+
+        items.forEach((item) => {
+          const rawCategories = item.dataset.categories ?? '';
+          const itemCategories = rawCategories ? rawCategories.split('|') : [];
+          const matches = selected === 'all' || itemCategories.includes(selected);
+
+          item.hidden = !matches;
+          if (matches) visibleCount += 1;
+        });
+
+        if (emptyMessage) {
+          emptyMessage.hidden = visibleCount > 0;
+        }
+      });
+    });
+  }
+
+  initWorksFilter();
+  document.addEventListener('astro:page-load', initWorksFilter);
+</script>
+
+<style>
+  .works-page {
+    max-width: 64rem;
+    margin: 0 auto;
+    padding: 3rem 1.5rem;
+  }
+
+  .works-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1.5rem 0 2.5rem;
+  }
+
+  .filter-btn {
+    padding: 0.45rem 0.9rem;
+    border: 1px solid #222;
+    background: #fff;
+    color: #111;
+    cursor: pointer;
+    font: inherit;
+  }
+
+  .filter-btn.is-active {
+    background: #111;
+    color: #fff;
+    border-color: #111;
+  }
+
+  .works-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .work-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    text-decoration: none;
+    color: inherit;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+  }
+
+  .work-title {
+    font-size: 1.15rem;
+  }
+
+  .work-date {
+    font-size: 0.95rem;
+    opacity: 0.7;
+    white-space: nowrap;
+  }
+</style>

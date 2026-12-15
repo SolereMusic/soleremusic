@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+
+const allReleases = await getCollection('releases');
+const sortedReleases = allReleases.sort(
+  (a, b) => b.data.releaseDate.valueOf() - a.data.releaseDate.valueOf()
+);
+---
+
+<Layout title="Releases — Solere">
+  <h1>Releases</h1>
+  <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 2rem; margin-top: 2rem;">
+    {sortedReleases.map((release) => (
+      <article class="reveal" style="border: 1px solid var(--border); padding: 1.25rem; border-radius: 8px;">
+        <div style="font-size: 0.85rem; color: var(--muted);">
+          {release.data.type} · {release.data.releaseDate.getFullYear()}
+          {release.data.label ? ` · ${release.data.label}` : ''}
+        </div>
+        <h2 style="margin: 0.4rem 0 1rem;">{release.data.title}</h2>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.9rem;">
+          {release.data.links?.bandcamp && <a href={release.data.links.bandcamp} target="_blank" rel="noopener">Bandcamp</a>}
+          {release.data.links?.spotify && <a href={release.data.links.spotify} target="_blank" rel="noopener">Spotify</a>}
+          {release.data.links?.appleMusic && <a href={release.data.links.appleMusic} target="_blank" rel="noopener">Apple Music</a>}
+          {release.data.links?.soundcloud && <a href={release.data.links.soundcloud} target="_blank" rel="noopener">SoundCloud</a>}
+          {release.data.links?.youtube && <a href={release.data.links.youtube} target="_blank" rel="noopener">YouTube</a>}
+        </div>
+      </article>
+    ))}
+  </div>
+</Layout>

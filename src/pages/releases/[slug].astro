@@ -1,0 +1,50 @@
+---
+// src/pages/releases/[slug].astro
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+
+export async function getStaticPaths() {
+  const releases = await getCollection('releases');
+  return releases.map((release) => ({
+    params: { slug: release.id },
+    props: { release },
+  }));
+}
+
+const { release } = Astro.props;
+const { Content } = await render(release);
+const { title, type, releaseDate, cover, description, label, links } = release.data;
+
+const platformLinks = [
+  { key: 'spotify', label: 'Spotify', url: links?.spotify },
+  { key: 'appleMusic', label: 'Apple Music', url: links?.appleMusic },
+  { key: 'deezer', label: 'Deezer', url: links?.deezer },
+  { key: 'bandcamp', label: 'Bandcamp', url: links?.bandcamp },
+  { key: 'soundcloud', label: 'SoundCloud', url: links?.soundcloud },
+  { key: 'youtube', label: 'YouTube', url: links?.youtube },
+].filter((item) => Boolean(item.url));
+---
+
+<Layout title={`${title} — Releases`}>
+  <article>
+    <img src={cover} alt={title} />
+    <h1>{title}</h1>
+    <p>{type} — {releaseDate.toLocaleDateString('fr-FR')}{label ? ` — ${label}` : ''}</p>
+    {description && <p>{description}</p>}
+
+    {platformLinks.length > 0 && (
+      <div>
+        <h2>Écouter</h2>
+        <ul>
+          {platformLinks.map((item) => (
+            <li>
+              <a href={item.url} target="_blank" rel="noopener noreferrer">{item.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+
+    <Content />
+  </article>
+</Layout>

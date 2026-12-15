@@ -1,0 +1,59 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+
+const works = await getCollection('works');
+const featuredWorks = works
+  .filter((w) => w.data.featured)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+
+const releases = await getCollection('releases');
+const latestReleases = releases
+  .sort((a, b) => b.data.releaseDate.valueOf() - a.data.releaseDate.valueOf())
+  .slice(0, 3);
+---
+
+<Layout title="Solere — Compositeur">
+  <section class="hero reveal">
+    <h1>Solere</h1>
+    <p class="lead">
+      Compositeur de musique mixte, instrumentale et électronique. Exploration du timbre acoustique,
+      de la spatialisation et de la synthèse en temps réel.
+    </p>
+    <p><a href="/about">Lire la biographie complète →</a></p>
+  </section>
+
+  <section class="reveal" style="margin-top: 4rem;">
+    <div style="display: flex; justify-content: space-between; align-items: baseline;">
+      <h2>Sélection d'œuvres</h2>
+      <a href="/works">Tout le catalogue →</a>
+    </div>
+    <div style="display: grid; gap: 1.25rem; margin-top: 1.5rem;">
+      {featuredWorks.map((work) => (
+        <a href={`/works/${work.id}`} style="text-decoration: none; color: inherit; border: 1px solid var(--border); padding: 1.25rem; border-radius: 8px;">
+          <small style="color: var(--muted);">{work.data.date.getFullYear()} · {work.data.categories.join(', ')}</small>
+          <h3 style="margin: 0.25rem 0;">{work.data.title}</h3>
+          <p style="margin: 0; color: var(--muted);">{work.data.instrumentation}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="reveal" style="margin-top: 4rem;">
+    <div style="display: flex; justify-content: space-between; align-items: baseline;">
+      <h2>Dernières releases</h2>
+      <a href="/releases">Toutes les releases →</a>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
+      {latestReleases.map((release) => (
+        <article style="border: 1px solid var(--border); padding: 1rem; border-radius: 8px;">
+          <small style="color: var(--muted);">{release.data.type} · {release.data.releaseDate.getFullYear()}</small>
+          <h3 style="margin: 0.25rem 0 0.75rem;">{release.data.title}</h3>
+          {release.data.links?.bandcamp && (
+            <a href={release.data.links.bandcamp} target="_blank" rel="noopener">Écouter →</a>
+          )}
+        </article>
+      ))}
+    </div>
+  </section>
+</Layout>
