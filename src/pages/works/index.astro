@@ -2,156 +2,221 @@
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
 
-const works = await getCollection('works');
+const allWorks = await getCollection('works');
 
-// Tri du plus récent au plus ancien
-const sortedWorks = works.sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+// Catégories uniques triées alphabétiquement
+const categories = Array.from(
+  new Set(allWorks.flatMap((work) => work.data.categories ?? []))
+).sort((a, b) => a.localeCompare(b, 'fr'));
+
+// Tri des œuvres de la plus récente à la plus ancienne
+const sortedWorks = [...allWorks].sort(
+  (a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime()
 );
 
-// Liste unique des catégories pour les filtres
-const categories = [
-  ...new Set(sortedWorks.flatMap((work) => work.data.categories)),
-].sort((a, b) => a.localeCompare(b, 'fr'));
+// Regroupement des œuvres par année
+const worksByYear = sortedWorks.reduce<Record<string, typeof sortedWorks>>((acc, work) => {
+  const year = String(new Date(work.data.date).getFullYear());
+  if (!acc[year]) {
+    acc[year] = [];
+  }
+  acc[year].push(work);
+  return acc;
+}, {});
+
+const years = Object.keys(worksByYear).sort((a, b) => Number(b) - Number(a));
 ---
 
-<Layout title="Compositions — Solere">
-  <section class="works-page">
-    <h1>Compositions</h1>
+<Layout title="Works — Solere">
+  <div class="works-page">
+    <header class="works-header">
+      <h1>Works</h1>
+    </header>
 
-    {categories.length > 0 && (
-      <nav class="works-filters" aria-label="Filtrer par catégorie">
-        <button type="button" class="filter-btn is-active" data-filter="all">
-          Toutes
+    <nav class="filters" aria-label="Filtrer les œuvres par catégorie">
+      <button type="button" data-filter="all" class="filter-btn is-active">
+        All
+      </button>
+      {categories.map((category) => (
+        <button type="button" data-filter={category} class="filter-btn">
+          {category}
         </button>
-        {categories.map((category) => (
-          <button type="button" class="filter-btn" data-filter={category}>
-            {category}
-          </button>
-        ))}
-      </nav>
-    )}
+      ))}
+    </nav>
 
-    <ul class="works-list" id="works-list">
-      {sortedWorks.map((work) => {
-        const { title, date, categories: workCategories } = work.data;
-        const formattedDate = date.toLocaleDateString('fr-FR', {
-          year: 'numeric',
-          month: 'long',
-          day: 'numeric',
-        });
+    <div class="works-by-year">
+      {years.map((year) => (
+        <section class="year-group" data-year={year}>
+          <h2 class="year-heading">{year}</h2>
 
-        return (
-          <li class="work-item" data-categories={workCategories.join('|')}>
-            <a class="work-link" href={`/works/${work.id}`}>
-              <span class="work-title">{title}</span>
-              <time class="work-date" datetime={date.toISOString()}>
-                {formattedDate}
-              </time>
-            </a>
-          </li>
-        );
-      })}
-    </ul>
-
-    <p class="works-empty" id="works-empty" hidden>
-      Aucune pièce dans cette catégorie.
-    </p>
-  </section>
+          <ul class="works-list">
+            {worksByYear[year].map((work) => (
+              <li
+                class="work-item"
+                data-categories={JSON.stringify(work.data.categories ?? [])}
+              >
+                <a href={`/works/${work.id}`} class="work-link">
+                  <span class="work-title">{work.data.title}</span>
+                  {work.data.instrumentation && (
+                    <span class="work-meta">{work.data.instrumentation}</span>
+                  )}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </div>
 </Layout>
 
 <script>
-  function initWorksFilter() {
-    const buttons = document.querySelectorAll<HTMLButtonElement>('.works-filters .filter-btn');
-    const items = document.querySelectorAll<HTMLLIElement>('#works-list .work-item');
-    const emptyMessage = document.getElementById('works-empty');
+  const filterButtons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const workItems = document.querySelectorAll<HTMLElement>('.work-item');
+  const yearGroups = document.querySelectorAll<HTMLElement>('.year-group');
 
-    buttons.forEach((button) => {
-      button.addEventListener('click', () => {
-        const selected = button.dataset.filter ?? 'all';
+  filterButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const selectedCategory = button.dataset.filter ?? 'all';
 
-        buttons.forEach((btn) => {
-          btn.classList.toggle('is-active', btn === button);
-        });
+      filterButtons.forEach((btn) => {
+        btn.classList.toggle('is-active', btn === button);
+      });
 
-        let visibleCount = 0;
+      workItems.forEach((item) => {
+        const itemCategories: string[] = JSON.parse(item.dataset.categories ?? '[]');
+        const isMatch =
+          selectedCategory === 'all' || itemCategories.includes(selectedCategory);
 
-        items.forEach((item) => {
-          const rawCategories = item.dataset.categories ?? '';
-          const itemCategories = rawCategories ? rawCategories.split('|') : [];
-          const matches = selected === 'all' || itemCategories.includes(selected);
+        item.style.display = isMatch ? '' : 'none';
+      });
 
-          item.hidden = !matches;
-          if (matches) visibleCount += 1;
-        });
+      yearGroups.forEach((group) => {
+        const hasVisibleWorks = Array.from(
+          group.querySelectorAll<HTMLElement>('.work-item')
+        ).some((item) => item.style.display !== 'none');
 
-        if (emptyMessage) {
-          emptyMessage.hidden = visibleCount > 0;
-        }
+        group.style.display = hasVisibleWorks ? '' : 'none';
       });
     });
-  }
-
-  initWorksFilter();
-  document.addEventListener('astro:page-load', initWorksFilter);
+  });
 </script>
 
 <style>
   .works-page {
-    max-width: 64rem;
-    margin: 0 auto;
-    padding: 3rem 1.5rem;
+    width: 100%;
   }
 
-  .works-filters {
+  .works-header h1 {
+    margin: 0;
+    font-size: clamp(2.25rem, 6vw, 4rem);
+  }
+
+  .filters {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
-    margin: 1.5rem 0 2.5rem;
+    gap: 0.5rem 0.75rem;
+    margin: clamp(1.5rem, 4vw, 2rem) 0 clamp(2rem, 5vw, 3.5rem);
   }
 
   .filter-btn {
-    padding: 0.45rem 0.9rem;
-    border: 1px solid #222;
-    background: #fff;
-    color: #111;
+    padding: 0.4rem 0.85rem;
+    border: 1px solid rgba(11, 13, 16, 0.2);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    line-height: 1.2;
     cursor: pointer;
-    font: inherit;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+
+  .filter-btn:hover {
+    border-color: var(--text);
   }
 
   .filter-btn.is-active {
-    background: #111;
-    color: #fff;
-    border-color: #111;
+    background-color: var(--text);
+    color: var(--bg);
+    border-color: var(--text);
+  }
+
+  .year-group {
+    margin-bottom: 3.25rem;
+  }
+
+  .year-heading {
+    margin: 0 0 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(11, 13, 16, 0.16);
+    font-family: var(--font-sans);
+    font-style: normal;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    opacity: 0.65;
   }
 
   .works-list {
     list-style: none;
-    padding: 0;
     margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
+    padding: 0;
   }
 
   .work-link {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    gap: 1rem;
-    text-decoration: none;
+    gap: 1.5rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid rgba(11, 13, 16, 0.08);
     color: inherit;
-    padding: 0.75rem 0;
-    border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+    text-decoration: none;
+  }
+
+  .work-link:hover .work-title {
+    opacity: 0.65;
   }
 
   .work-title {
-    font-size: 1.15rem;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: clamp(1.4rem, 2.5vw, 2rem);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    transition: opacity 0.2s ease;
+    overflow-wrap: anywhere;
   }
 
-  .work-date {
-    font-size: 0.95rem;
+  .work-meta {
+    font-family: var(--font-sans);
+    font-style: normal;
+    font-size: 0.875rem;
     opacity: 0.7;
-    white-space: nowrap;
+    text-align: right;
+  }
+
+  @media (max-width: 640px) {
+    .year-group {
+      margin-bottom: 2.25rem;
+    }
+
+    .work-link {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.3rem;
+      padding: 0.8rem 0;
+    }
+
+    .work-title {
+      font-size: clamp(1.35rem, 6vw, 1.75rem);
+    }
+
+    .work-meta {
+      text-align: left;
+      font-size: 0.825rem;
+    }
   }
 </style>
