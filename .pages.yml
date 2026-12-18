@@ -80,7 +80,7 @@ content:
         label: Lien Audio (CLoudflare R2)
         type: string
         description : Collez l'URL complète du fichier MP3
-      - name: videoEmbedUrl
+      - name: videoUrl
         label: Lecteur vidéo intégré (URL embed YouTube / Vimeo)
         type: string
       - name: featured

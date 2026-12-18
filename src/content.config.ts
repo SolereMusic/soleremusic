@@ -16,9 +16,8 @@ const works = defineCollection({
     performers: z.string().optional(), // Interprètes / création
     commission: z.string().optional(), // Commande
     scoreUrl: z.string().optional(), // Lien ou chemin vers la partition PDF
-    audioEmbedUrl: z.string().optional(), // URL embed SoundCloud / Bandcamp
-    audioFileUrl: z.string().optional(), // Lien audio externe (Drive / hébergement)
-    videoEmbedUrl: z.string().optional(), // URL embed YouTube / Vimeo
+    audioUrl: z.string().optional(), // URL embed SoundCloud / Bandcamp
+    videoUrl: z.string().optional(), // URL embed YouTube / Vimeo
     featured: z.boolean().default(false),
   }),
 });
