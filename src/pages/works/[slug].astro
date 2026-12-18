@@ -35,32 +35,68 @@ const d = work.data;
       {d.performers && <><dt>Interprètes</dt><dd>{d.performers}</dd></>}
       {d.commission && <><dt>Commande</dt><dd>{d.commission}</dd></>}
     </dl>
-
-    {d.audioUrl && (
-    <div class="audio-player">
-      <p class="media-label">Écouter l'enregistrement</p>
-      <audio controls preload="none" src={d.audioUrl}>
-        Votre navigateur ne supporte pas la lecture audio.
-      </audio>
-    </div>
-   )}
-
-    {d.scoreUrl && (
-      <div class="score-download">
-        <a 
-          href={d.scoreUrl} 
-          download={`${d.title.toLowerCase().replace(/\s+/g, '-')}-partition.pdf`}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-score"
-        >
-          ↓ Télécharger la partition (PDF)
-        </a>
+    
+    <div class="work-media">
+      {d.audioUrl && (
+      <div class="audio-player">
+        <p class="media-label">Écouter l'enregistrement</p>
+        <audio controls preload="none" src={d.audioUrl}>
+          Votre navigateur ne supporte pas la lecture audio.
+        </audio>
       </div>
     )}
 
-    {d.videoUrl && (
-      <iframe src={d.videoUrl} title={`Vidéo — ${d.title}`} loading="lazy" />
-    )}
+      {d.scoreUrl && (
+        <div class="score-download">
+          <a 
+            href={d.scoreUrl} 
+            download={`${d.title.toLowerCase().replace(/\s+/g, '-')}-partition.pdf`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-score"
+          >
+            ↓ Télécharger la partition (PDF)
+          </a>
+        </div>
+      )}
+
+      {d.videoUrl && (
+        <iframe src={d.videoUrl} title={`Vidéo — ${d.title}`} loading="lazy" />
+      )}
+    </div>
   </article>
 </Layout>
+
+<style>
+  .work-media {
+    margin: 2rem 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .media-label {
+    font-size: 0.875rem;
+    opacity: 0.7;
+    margin-bottom: 0.5rem;
+  }
+
+  audio {
+    width: 100%;
+    max-width: 500px;
+    height: 40px;
+  }
+
+  .btn-score {
+    display: inline-block;
+    padding: 0.65rem 1.25rem;
+    border: 1px solid currentColor;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: opacity 0.2s ease;
+  }
+
+  .btn-score:hover {
+    opacity: 0.7;
+  }
+</style>
