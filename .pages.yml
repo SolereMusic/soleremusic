@@ -1,18 +1,162 @@
+media:
+  - name: releases_covers
+    label: Pochettes de sorties
+    input: public/images/releases
+    output: /images/releases
+    extensions: [webp, jpg, jpeg, png]
+  - name: works_visuals
+    label: Visuels d'œuvres
+    input: public/images/works
+    output: /images/works
+    extensions: [webp, jpg, jpeg, png]
+  - name: scores
+    label: Partitions (PDF)
+    input: public/scores
+    output: /scores
+    extensions: [pdf]
+
 content:
   - name: works
     label: Compositions
     type: collection
     path: src/content/works
+    view:
+      fields: [title, date, featured]
+      default:
+        sort: date
+        order: desc
     fields:
       - name: title
-        label: Titre
+        label: Titre de la pièce
         type: string
         required: true
       - name: date
-        label: Date
+        label: Date (pour le tri chronologique)
         type: date
         required: true
+      - name: categories
+        label: Catégories / Filtres
+        type: select
+        list: true
+        options:
+          values:
+            - Mixte
+            - Chambre
+            - Électronique
+            - Scène
+            - Orchestre
+      - name: cover
+        label: Visuel de l'œuvre
+        type: image
+        options:
+          media: works_visuals
+      - name: description
+        label: Description courte
+        type: text
+      - name: duration
+        label: Durée
+        type: string
+      - name: premiereDate
+        label: Date de création
+        type: string
+      - name: premiereVenue
+        label: Lieu de création
+        type: string
       - name: instrumentation
         label: Effectif instrumental
         type: string
         required: true
+      - name: performers
+        label: Interprètes
+        type: string
+      - name: commission
+        label: Commande
+        type: string
+      - name: scoreUrl
+        label: Partition PDF (fichier uploadé ou lien)
+        type: string
+      - name: audioEmbedUrl
+        label: Lecteur audio intégré (URL embed SoundCloud / Bandcamp)
+        type: string
+      - name: audioFileUrl
+        label: Lien audio externe (Drive ou URL directe)
+        type: string
+      - name: videoEmbedUrl
+        label: Lecteur vidéo intégré (URL embed YouTube / Vimeo)
+        type: string
+      - name: featured
+        label: Mettre en avant sur l'accueil
+        type: boolean
+        default: false
+      - name: body
+        label: Note d'intention
+        type: rich-text
+
+  - name: releases
+    label: Releases
+    type: collection
+    path: src/content/releases
+    view:
+      fields: [title, type, releaseDate, featured]
+      default:
+        sort: releaseDate
+        order: desc
+    fields:
+      - name: title
+        label: Titre de la sortie
+        type: string
+        required: true
+      - name: type
+        label: Format
+        type: select
+        required: true
+        options:
+          values:
+            - Album
+            - EP
+            - Single
+      - name: releaseDate
+        label: Date de sortie
+        type: date
+        required: true
+      - name: cover
+        label: Pochette (grand visuel)
+        type: image
+        options:
+          media: releases_covers
+        required: true
+      - name: description
+        label: Description
+        type: text
+      - name: label
+        label: Label
+        type: string
+      - name: links
+        label: Plateformes d'écoute
+        type: object
+        fields:
+          - name: spotify
+            label: Spotify
+            type: string
+          - name: appleMusic
+            label: Apple Music
+            type: string
+          - name: deezer
+            label: Deezer
+            type: string
+          - name: bandcamp
+            label: Bandcamp
+            type: string
+          - name: soundcloud
+            label: SoundCloud
+            type: string
+          - name: youtube
+            label: YouTube
+            type: string
+      - name: featured
+        label: Mettre en avant sur l'accueil
+        type: boolean
+        default: false
+      - name: body
+        label: Notes / Crédits détaillés
+        type: rich-text
