@@ -73,14 +73,13 @@ content:
         label: Commande
         type: string
       - name: scoreUrl
-        label: Partition PDF (fichier uploadé ou lien)
+        label: Lien Partition PDF (CLoudflare R2)
         type: string
-      - name: audioEmbedUrl
-        label: Lecteur audio intégré (URL embed SoundCloud / Bandcamp)
+        description : Collez l'URL complète de la partition PDF
+      - name: audioUrl
+        label: Lien Audio (CLoudflare R2)
         type: string
-      - name: audioFileUrl
-        label: Lien audio externe (Drive ou URL directe)
-        type: string
+        description : Collez l'URL complète du fichier MP3
       - name: videoEmbedUrl
         label: Lecteur vidéo intégré (URL embed YouTube / Vimeo)
         type: string
