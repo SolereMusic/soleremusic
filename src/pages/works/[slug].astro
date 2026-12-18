@@ -36,20 +36,31 @@ const d = work.data;
       {d.commission && <><dt>Commande</dt><dd>{d.commission}</dd></>}
     </dl>
 
+    {d.audioUrl && (
+    <div class="audio-player">
+      <p class="media-label">Écouter l'enregistrement</p>
+      <audio controls preload="none" src={d.audioUrl}>
+        Votre navigateur ne supporte pas la lecture audio.
+      </audio>
+    </div>
+   )}
+
     {d.scoreUrl && (
-      <a href={d.scoreUrl} download>Télécharger la partition (PDF)</a>
+      <div class="score-download">
+        <a 
+          href={d.scoreUrl} 
+          download={`${d.title.toLowerCase().replace(/\s+/g, '-')}-partition.pdf`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-score"
+        >
+          ↓ Télécharger la partition (PDF)
+        </a>
+      </div>
     )}
 
-    {d.audioEmbedUrl && (
-      <iframe src={d.audioEmbedUrl} title={`Audio — ${d.title}`} loading="lazy" />
-    )}
-
-    {!d.audioEmbedUrl && d.audioFileUrl && (
-      <audio controls preload="none" src={d.audioFileUrl}></audio>
-    )}
-
-    {d.videoEmbedUrl && (
-      <iframe src={d.videoEmbedUrl} title={`Vidéo — ${d.title}`} loading="lazy" />
+    {d.videoUrl && (
+      <iframe src={d.videoUrl} title={`Vidéo — ${d.title}`} loading="lazy" />
     )}
   </article>
 </Layout>
