@@ -1,0 +1,95 @@
+---
+interface Props {
+  href: string;
+  label: string;
+  external?: boolean;
+  class?: string;
+}
+
+const { href, label, external = false, class: className = '' } = Astro.props;
+---
+
+<a
+  href={href}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener noreferrer' : undefined}
+  class:list={['slot-link', className]}
+>
+  <span class="slot-link__clip" aria-hidden="true">
+    <span class="slot-link__track">
+      <span>{label}</span>
+      <span>{label}</span>
+    </span>
+  </span>
+  <span class="sr-only">{label}</span>
+  {external && (
+    <span class="slot-link__arrow" aria-hidden="true">↗</span>
+  )}
+</a>
+
+<style>
+  .slot-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: inherit;
+    text-decoration: none;
+    font-size: 0.875rem;
+    line-height: 1.2;
+  }
+
+  .slot-link__clip {
+    position: relative;
+    display: inline-block;
+    height: 1.2em;
+    overflow: hidden;
+  }
+
+  .slot-link__track {
+    display: flex;
+    flex-direction: column;
+    transform: translateY(0);
+    transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .slot-link__track span {
+    display: block;
+    height: 1.2em;
+    line-height: 1.2em;
+  }
+
+  .slot-link:hover .slot-link__track,
+  .slot-link:focus-visible .slot-link__track {
+    transform: translateY(-50%);
+  }
+
+  .slot-link__arrow {
+    display: inline-block;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .slot-link:hover .slot-link__arrow,
+  .slot-link:focus-visible .slot-link__arrow {
+    transform: translate(2px, -2px);
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .slot-link__track,
+    .slot-link__arrow {
+      transition: none;
+    }
+    .slot-link:hover .slot-link__track,
+    .slot-link:focus-visible .slot-link__track {
+      transform: none;
+    }
+  }
+</style>
