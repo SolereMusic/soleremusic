@@ -9,6 +9,7 @@ import bio4 from '../assets/bio/bio-4.webp';
 import bio5 from '../assets/bio/bio-5.webp';
 import bio6 from '../assets/bio/bio-6.webp';
 import SlotLink from '../components/SlotLink.astro';
+import { mediaUrl } from '../lib/media';
 
 const allWorks = await getCollection('works');
 const featuredWorks = allWorks
@@ -59,7 +60,6 @@ const emailHref = `mailto:${emailAddress}`;
     />
   </head>
   <body id="top">
-    <!-- 1. Menu bar non-sticky (centrée, sans flèches, même typo partout) -->
     <header class="topbar">
       <nav class="topbar__nav" aria-label="Primary">
         <SlotLink href="/" label="Solere" arrow="none" class="topbar__item" />
@@ -70,7 +70,6 @@ const emailHref = `mailto:${emailAddress}`;
       </nav>
     </header>
 
-    <!-- 2. Hero plein écran -->
     <section class="hero" aria-label="Hero">
       <div class="hero__media">
         <Image
@@ -103,7 +102,6 @@ const emailHref = `mailto:${emailAddress}`;
       </div>
     </section>
 
-    <!-- 3. About : photos dans src/assets/bio/ optimisées par <Image> -->
     <section class="bio-band" aria-label="About" data-bio-band>
       <div class="bio-band__sticky-track">
         <div class="bio-band__box" data-bio-box>
@@ -137,7 +135,6 @@ const emailHref = `mailto:${emailAddress}`;
       </div>
     </section>
 
-    <!-- 4. Releases -->
     <section class="releases-stack" aria-label="Releases">
       <div class="container">
         <h2 class="section-heading">Releases</h2>
@@ -149,7 +146,7 @@ const emailHref = `mailto:${emailAddress}`;
             <div class="stack-card">
               <div class="stack-card__frame">
                 {release.data.cover && (
-                  <img src={release.data.cover} alt={release.data.title} loading="lazy" />
+                  <img src={mediaUrl(release.data.cover)} alt={release.data.title} loading="lazy" />
                 )}
                 <SlotLink
                   href={`/releases/${release.id}`}
@@ -167,7 +164,6 @@ const emailHref = `mailto:${emailAddress}`;
       </div>
     </section>
 
-    <!-- 5. Works -->
     <section class="works-showcase" aria-label="Selected works">
       <div class="container">
         <h2 class="section-heading">Selected works</h2>
@@ -180,7 +176,9 @@ const emailHref = `mailto:${emailAddress}`;
                 data-work-panel={i}
               >
                 <div class="works-preview__image">
-                  {work.data.cover && <img src={work.data.cover} alt={work.data.title} loading="lazy" />}
+                  {work.data.cover && (
+                    <img src={mediaUrl(work.data.cover)} alt={work.data.title} loading="lazy" />
+                  )}
                 </div>
                 <p class="works-preview__desc">{work.data.description ?? work.data.instrumentation}</p>
               </div>
@@ -208,7 +206,6 @@ const emailHref = `mailto:${emailAddress}`;
       </div>
     </section>
 
-    <!-- 6. Footer + marquee -->
     <footer class="site-footer">
       <div class="container site-footer__top">
         <SlotLink href="#top" label="Back to top" arrow="right" class="back-to-top" />

@@ -1,14 +1,4 @@
 media:
-  - name: releases_covers
-    label: Pochettes de sorties
-    input: public/images/releases
-    output: /images/releases
-    extensions: [webp, jpg, jpeg, png]
-  - name: works_visuals
-    label: Visuels d'œuvres
-    input: public/images/works
-    output: /images/works
-    extensions: [webp, jpg, jpeg, png]
   - name: scores
     label: Partitions (PDF)
     input: public/scores
@@ -46,10 +36,9 @@ content:
             - Scène
             - Orchestre
       - name: cover
-        label: Visuel de l'œuvre
-        type: image
-        options:
-          media: works_visuals
+        label: Visuel de l'œuvre (Cloudflare R2)
+        type: string
+        description: "Chemin relatif dans R2 (ex: works_cover/mon-oeuvre.webp) ou URL complète"
       - name: description
         label: Description courte
         type: text
@@ -73,13 +62,13 @@ content:
         label: Commande
         type: string
       - name: scoreUrl
-        label: Lien Partition PDF (CLoudflare R2)
+        label: Partition PDF (Cloudflare R2)
         type: string
-        description : Collez l'URL complète de la partition PDF
+        description: "Chemin relatif dans R2 (ex: scores/ma-partition.pdf) ou URL complète"
       - name: audioUrl
-        label: Lien Audio (CLoudflare R2)
+        label: Audio (Cloudflare R2)
         type: string
-        description : Collez l'URL complète du fichier MP3
+        description: "Chemin relatif dans R2 (ex: audios/mon-morceau.mp3) ou URL complète"
       - name: videoUrl
         label: Lecteur vidéo intégré (URL embed YouTube / Vimeo)
         type: string
@@ -119,10 +108,9 @@ content:
         type: date
         required: true
       - name: cover
-        label: Pochette (grand visuel)
-        type: image
-        options:
-          media: releases_covers
+        label: Pochette (Cloudflare R2)
+        type: string
+        description: "Chemin relatif dans R2 (ex: releases_cover/mon-album.webp) ou URL complète"
         required: true
       - name: description
         label: Description
