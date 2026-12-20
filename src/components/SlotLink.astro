@@ -2,166 +2,198 @@
 interface Props {
   href: string;
   label: string;
+  arrow?: 'diagonal' | 'right' | 'up' | 'none';
   external?: boolean;
-  arrow?: 'none' | 'auto' | 'right' | 'diagonal';
   class?: string;
 }
 
 const {
   href,
   label,
+  arrow = 'diagonal',
   external = false,
-  arrow = 'auto',
   class: className = '',
 } = Astro.props;
 
-const resolvedArrow =
-  arrow === 'auto' ? (external ? 'diagonal' : 'right') : arrow;
+const isMailto = href.startsWith('mailto:');
+const target = external && !isMailto ? '_blank' : undefined;
+const rel = external && !isMailto ? 'noopener noreferrer' : undefined;
 ---
 
 <a
   href={href}
-  target={external ? '_blank' : undefined}
-  rel={external ? 'noopener noreferrer' : undefined}
-  class:list={['slot-link', `slot-link--arrow-${resolvedArrow}`, className]}
+  target={target}
+  rel={rel}
+  class:list={['slot-link', `slot-link--arrow-${arrow}`, className]}
 >
-  <span class="slot-link__clip" aria-hidden="true">
-    <span class="slot-link__track">
-      <span>{label}</span>
-      <span>{label}</span>
+  <span class="slot-link__label">
+    <span class="slot-link__slot" aria-hidden="true">
+      <span class="slot-link__text">{label}</span>
+      <span class="slot-link__text slot-link__text--clone">{label}</span>
     </span>
+    <span class="sr-only">{label}</span>
   </span>
 
-  {resolvedArrow === 'diagonal' && (
-    <span class="arrow-clip arrow-clip--diag" aria-hidden="true">
-      <span class="arrow-track arrow-track--diag">
-        <span>↗</span>
-        <span>↗</span>
-      </span>
+  {arrow !== 'none' && (
+    <span class="slot-link__arrow" aria-hidden="true">
+      {arrow === 'diagonal' && (
+        <span class="slot-link__arrow-track">
+          <svg viewBox="0 0 16 16" fill="none">
+            <path d="M4 12L12 4M12 4H5.5M12 4V10.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <svg class="slot-link__arrow-clone" viewBox="0 0 16 16" fill="none">
+            <path d="M4 12L12 4M12 4H5.5M12 4V10.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+      )}
+
+      {arrow === 'right' && (
+        <span class="slot-link__arrow-track">
+          <svg viewBox="0 0 16 16" fill="none">
+            <path d="M2.5 8H13.5M13.5 8L9.5 4M13.5 8L9.5 12" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <svg class="slot-link__arrow-clone" viewBox="0 0 16 16" fill="none">
+            <path d="M2.5 8H13.5M13.5 8L9.5 4M13.5 8L9.5 12" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+      )}
+
+      {arrow === 'up' && (
+        <span class="slot-link__arrow-track">
+          <svg viewBox="0 0 16 16" fill="none">
+            <path d="M8 13.5V2.5M8 2.5L4 6.5M8 2.5L12 6.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <svg class="slot-link__arrow-clone" viewBox="0 0 16 16" fill="none">
+            <path d="M8 13.5V2.5M8 2.5L4 6.5M8 2.5L12 6.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </span>
+      )}
     </span>
   )}
-
-  {resolvedArrow === 'right' && (
-    <span class="arrow-clip arrow-clip--right" aria-hidden="true">
-      <span class="arrow-track arrow-track--right">
-        <span>→</span>
-        <span>→</span>
-      </span>
-    </span>
-  )}
-
-  <span class="sr-only">{label}</span>
 </a>
 
 <style>
   .slot-link {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
+    gap: 0.45rem;
     color: inherit;
     text-decoration: none;
-    text-transform: uppercase;
-    font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
-    font-size: var(--fs-ui, 0.85rem);
-    line-height: 1.2;
-    letter-spacing: 0.08em;
+    line-height: 1;
+    vertical-align: middle;
   }
 
-  .slot-link__clip {
+  .slot-link__label {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .slot-link__slot {
     position: relative;
-    display: inline-block;
-    height: 1.2em;
+    display: grid;
     overflow: hidden;
+    height: 1.25em;
   }
 
-  .slot-link__track {
-    display: flex;
-    flex-direction: column;
-    transform: translateY(0);
-    transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .slot-link__track span {
-    display: block;
-    height: 1.2em;
-    line-height: 1.2em;
+  .slot-link__text {
+    grid-area: 1 / 1;
+    display: inline-flex;
+    align-items: center;
+    height: 1.25em;
     white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+    transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
   }
 
-  .slot-link:hover .slot-link__track,
-  .slot-link:focus-visible .slot-link__track {
-    transform: translateY(-50%);
+  .slot-link__text--clone {
+    transform: translateY(105%);
+    opacity: 0;
   }
 
-  /* Flèche diagonale : bas-gauche -> haut-droite */
-  .arrow-clip--diag {
+  .slot-link:hover .slot-link__text:not(.slot-link__text--clone),
+  .slot-link:focus-visible .slot-link__text:not(.slot-link__text--clone) {
+    transform: translateY(-105%);
+    opacity: 0;
+  }
+
+  .slot-link:hover .slot-link__text--clone,
+  .slot-link:focus-visible .slot-link__text--clone {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+
+  .slot-link__arrow {
     position: relative;
-    display: inline-block;
-    width: 1.05em;
-    height: 1.05em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1em;
+    height: 1em;
     overflow: hidden;
+    flex-shrink: 0;
   }
 
-  .arrow-track--diag {
+  .slot-link__arrow-track {
     position: relative;
-    display: block;
+    display: grid;
     width: 100%;
     height: 100%;
   }
 
-  .arrow-track--diag span {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
-    transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .arrow-track--diag span:first-child {
-    transform: translate(0, 0);
-  }
-
-  .arrow-track--diag span:last-child {
-    transform: translate(-115%, 115%);
-  }
-
-  .slot-link:hover .arrow-track--diag span:first-child,
-  .slot-link:focus-visible .arrow-track--diag span:first-child {
-    transform: translate(115%, -115%);
-  }
-
-  .slot-link:hover .arrow-track--diag span:last-child,
-  .slot-link:focus-visible .arrow-track--diag span:last-child {
-    transform: translate(0, 0);
-  }
-
-  /* Flèche horizontale : gauche -> droite */
-  .arrow-clip--right {
-    position: relative;
-    display: inline-block;
-    width: 1.15em;
-    height: 1.1em;
-    overflow: hidden;
-  }
-
-  .arrow-track--right {
-    display: flex;
-    width: 200%;
+  .slot-link__arrow-track svg {
+    grid-area: 1 / 1;
+    width: 100%;
     height: 100%;
-    transform: translateX(0);
-    transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
   }
 
-  .arrow-track--right span {
-    display: grid;
-    place-items: center;
-    width: 50%;
-    height: 100%;
+  .slot-link__arrow-clone {
+    opacity: 0;
   }
 
-  .slot-link:hover .arrow-track--right,
-  .slot-link:focus-visible .arrow-track--right {
-    transform: translateX(-50%);
+  /* Flèche droite : part de gauche vers la droite */
+  .slot-link--arrow-right .slot-link__arrow-clone {
+    transform: translateX(-110%);
+  }
+  .slot-link--arrow-right:hover .slot-link__arrow-track svg:not(.slot-link__arrow-clone),
+  .slot-link--arrow-right:focus-visible .slot-link__arrow-track svg:not(.slot-link__arrow-clone) {
+    transform: translateX(110%);
+    opacity: 0;
+  }
+  .slot-link--arrow-right:hover .slot-link__arrow-clone,
+  .slot-link--arrow-right:focus-visible .slot-link__arrow-clone {
+    transform: translateX(0%);
+    opacity: 1;
+  }
+
+  /* Flèche haut : part du bas vers le haut */
+  .slot-link--arrow-up .slot-link__arrow-clone {
+    transform: translateY(110%);
+  }
+  .slot-link--arrow-up:hover .slot-link__arrow-track svg:not(.slot-link__arrow-clone),
+  .slot-link--arrow-up:focus-visible .slot-link__arrow-track svg:not(.slot-link__arrow-clone) {
+    transform: translateY(-110%);
+    opacity: 0;
+  }
+  .slot-link--arrow-up:hover .slot-link__arrow-clone,
+  .slot-link--arrow-up:focus-visible .slot-link__arrow-clone {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+
+  /* Flèche diagonale */
+  .slot-link--arrow-diagonal .slot-link__arrow-clone {
+    transform: translate(-110%, 110%);
+  }
+  .slot-link--arrow-diagonal:hover .slot-link__arrow-track svg:not(.slot-link__arrow-clone),
+  .slot-link--arrow-diagonal:focus-visible .slot-link__arrow-track svg:not(.slot-link__arrow-clone) {
+    transform: translate(110%, -110%);
+    opacity: 0;
+  }
+  .slot-link--arrow-diagonal:hover .slot-link__arrow-clone,
+  .slot-link--arrow-diagonal:focus-visible .slot-link__arrow-clone {
+    transform: translate(0%, 0%);
+    opacity: 1;
   }
 
   .sr-only {
@@ -171,19 +203,5 @@ const resolvedArrow =
     overflow: hidden;
     clip: rect(0 0 0 0);
     white-space: nowrap;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .slot-link__track,
-    .arrow-track--diag span,
-    .arrow-track--right {
-      transition: none;
-    }
-    .slot-link:hover .slot-link__track,
-    .slot-link:focus-visible .slot-link__track,
-    .slot-link:hover .arrow-track--right,
-    .slot-link:focus-visible .arrow-track--right {
-      transform: none;
-    }
   }
 </style>

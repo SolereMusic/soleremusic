@@ -23,12 +23,12 @@ const featuredReleases = allReleases
   .sort((a, b) => b.data.releaseDate.valueOf() - a.data.releaseDate.valueOf());
 
 const bioPhotos = [
-  { src: bio1, alt: 'Solere en live', side: 'left', speed: -120, width: '25vw', offsetTop: '0vh' },
-  { src: bio2, alt: 'Performance scénique', side: 'right', speed: -185, width: '31vw', offsetTop: '14vh' },
-  { src: bio3, alt: 'Studio et synthèse', side: 'left', speed: -145, width: '23vw', offsetTop: '22vh' },
-  { src: bio4, alt: 'Ensemble instrumental', side: 'right', speed: -210, width: '29vw', offsetTop: '18vh' },
-  { src: bio5, alt: 'Clavier et électronique', side: 'left', speed: -135, width: '26vw', offsetTop: '24vh' },
-  { src: bio6, alt: 'Live visuel', side: 'right', speed: -165, width: '22vw', offsetTop: '16vh' },
+  { src: bio1, alt: 'Solere en live', side: 'left', speed: -140, width: '26vw', offsetTop: '0vh' },
+  { src: bio2, alt: 'Performance scénique', side: 'right', speed: -260, width: '32vw', offsetTop: '14vh' },
+  { src: bio3, alt: 'Studio et synthèse', side: 'left', speed: -190, width: '24vw', offsetTop: '22vh' },
+  { src: bio4, alt: 'Ensemble instrumental', side: 'right', speed: -310, width: '30vw', offsetTop: '18vh' },
+  { src: bio5, alt: 'Clavier et électronique', side: 'left', speed: -165, width: '27vw', offsetTop: '24vh' },
+  { src: bio6, alt: 'Live visuel', side: 'right', speed: -230, width: '23vw', offsetTop: '16vh' },
 ];
 
 const marqueeItems = [
@@ -60,16 +60,19 @@ const emailHref = `mailto:${emailAddress}`;
     />
   </head>
   <body id="top">
+    <!-- 1. Menu bar : Solere à gauche, reste centré -->
     <header class="topbar">
+      <a href="/" class="topbar__brand">Solere</a>
       <nav class="topbar__nav" aria-label="Primary">
-        <SlotLink href="/" label="Solere" arrow="none" class="topbar__item" />
         <SlotLink href="/about" label="Biography" arrow="none" class="topbar__item" />
         <SlotLink href="/releases" label="Releases" arrow="none" class="topbar__item" />
         <SlotLink href="/works" label="Works" arrow="none" class="topbar__item" />
         <SlotLink href="/tour" label="Tour" arrow="none" class="topbar__item" />
       </nav>
+      <span class="topbar__spacer" aria-hidden="true"></span>
     </header>
 
+    <!-- 2. Hero -->
     <section class="hero" aria-label="Hero">
       <div class="hero__media">
         <Image
@@ -95,13 +98,14 @@ const emailHref = `mailto:${emailAddress}`;
           <p class="hero__subtitle">composer • live performer</p>
         </div>
 
-        <div class="hero__socials">
+        <div class="hero__socials link-stack">
           <SlotLink href={instagramUrl} label="Instagram" external />
           <SlotLink href={emailHref} label={emailAddress} external />
         </div>
       </div>
     </section>
 
+    <!-- 3. About : détachement tardif + inversion difference réelle + parallaxe -->
     <section class="bio-band" aria-label="About" data-bio-band>
       <div class="bio-band__sticky-track">
         <div class="bio-band__box" data-bio-box>
@@ -135,36 +139,44 @@ const emailHref = `mailto:${emailAddress}`;
       </div>
     </section>
 
-    <section class="releases-stack" aria-label="Releases">
-      <div class="container">
-        <h2 class="section-heading">Releases</h2>
-      </div>
+    <!-- 4. Releases : deck figé au centre + respiration + lien Listen -->
+    <section class="releases-stack" aria-label="Releases" data-releases-band>
+      <div class="releases-stack__sticky">
+        <div class="container">
+          <h2 class="section-heading">Releases</h2>
+        </div>
 
-      <div class="stack-list">
-        {featuredReleases.map((release, idx) => (
-          <article class="stack-item" style={`z-index: ${idx + 1};`}>
-            <div class="stack-card">
-              <div class="stack-card__frame">
-                {release.data.cover && (
-                  <img src={mediaUrl(release.data.cover)} alt={release.data.title} loading="lazy" />
-                )}
-                <SlotLink
-                  href={`/releases/${release.id}`}
-                  label="Listen"
-                  arrow="right"
-                  class="stack-card__listen"
-                />
+        <div class="releases-deck">
+          {featuredReleases.map((release, idx) => (
+            <article
+              class:list={['release-slide', idx === 0 && 'is-active']}
+              data-release-slide={idx}
+              style={`--slide-index: ${idx};`}
+            >
+              <div class="stack-card">
+                <div class="stack-card__frame">
+                  {release.data.cover && (
+                    <img src={mediaUrl(release.data.cover)} alt={release.data.title} loading="lazy" />
+                  )}
+                  <SlotLink
+                    href={`/releases/${release.id}`}
+                    label="Listen"
+                    arrow="right"
+                    class="stack-card__listen"
+                  />
+                </div>
+                <div class="stack-card__meta">
+                  <h3 class="release-title">{release.data.title}</h3>
+                </div>
               </div>
-              <div class="stack-card__meta">
-                <h3 class="release-title">{release.data.title}</h3>
-              </div>
-            </div>
-          </article>
-        ))}
+            </article>
+          ))}
+        </div>
       </div>
     </section>
 
-    <section class="works-showcase" aria-label="Selected works">
+    <!-- 5. Selected works : animation légère + flèche + correction empattement -->
+    <section class="works-showcase" aria-label="Selected works" data-works-band>
       <div class="container">
         <h2 class="section-heading">Selected works</h2>
 
@@ -187,13 +199,14 @@ const emailHref = `mailto:${emailAddress}`;
 
           <ul class="works-selector">
             {featuredWorks.map((work, i) => (
-              <li>
+              <li style={`--i: ${i};`}>
                 <a
                   href={`/works/${work.id}`}
                   class:list={['works-selector__item', i === 0 && 'is-active']}
                   data-work-index={i}
                 >
                   <span class="works-selector__title">{work.data.title}</span>
+                  <span class="works-selector__arrow" aria-hidden="true">→</span>
                 </a>
               </li>
             ))}
@@ -206,24 +219,36 @@ const emailHref = `mailto:${emailAddress}`;
       </div>
     </section>
 
+    <!-- 6. Footer + marquee fluide -->
     <footer class="site-footer">
       <div class="container site-footer__top">
-        <SlotLink href="#top" label="Back to top" arrow="right" class="back-to-top" />
-        <div class="site-footer__links">
+        <SlotLink href="#top" label="Back to top" arrow="up" class="back-to-top" />
+        <div class="site-footer__links link-stack">
           <SlotLink href={instagramUrl} label="Instagram" external />
           <SlotLink href={emailHref} label={emailAddress} external />
         </div>
       </div>
 
       <div class="marquee" aria-hidden="true">
-        <div class="marquee__track">
-          {[...marqueeItems, ...marqueeItems].map((item) =>
-            item.type === 'text' ? (
-              <span class="marquee__word">{item.value}</span>
-            ) : (
-              <img class="marquee__img" src={item.src} alt={item.alt} loading="lazy" />
-            )
-          )}
+        <div class="marquee__track" data-marquee-track>
+          <div class="marquee__group">
+            {marqueeItems.map((item) =>
+              item.type === 'text' ? (
+                <span class="marquee__word">{item.value}</span>
+              ) : (
+                <img class="marquee__img" src={item.src} alt={item.alt} loading="eager" />
+              )
+            )}
+          </div>
+          <div class="marquee__group" aria-hidden="true">
+            {marqueeItems.map((item) =>
+              item.type === 'text' ? (
+                <span class="marquee__word">{item.value}</span>
+              ) : (
+                <img class="marquee__img" src={item.src} alt={item.alt} loading="eager" />
+              )
+            )}
+          </div>
         </div>
       </div>
     </footer>
@@ -243,7 +268,7 @@ const emailHref = `mailto:${emailAddress}`;
     --font-display: 'Libre Caslon Condensed', Georgia, serif;
     --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 
-    --fs-hero: clamp(6.5rem, 22vw, 19rem);
+    --fs-hero: clamp(6.5rem, 20vw, 17.5rem);
     --fs-section: clamp(3rem, 6.8vw, 5.8rem);
     --fs-work: clamp(2.1rem, 3.8vw, 3.2rem);
     --fs-body: clamp(1.12rem, 1.55vw, 1.35rem);
@@ -279,6 +304,12 @@ const emailHref = `mailto:${emailAddress}`;
     margin-inline: auto;
   }
 
+  .link-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.05rem;
+  }
+
   .section-heading {
     margin: 0 0 2.5rem;
     font-family: var(--font-display);
@@ -290,18 +321,30 @@ const emailHref = `mailto:${emailAddress}`;
     color: var(--text-primary);
   }
 
+  /* Menu bar : Solere à gauche, nav centrée */
   .topbar {
     position: absolute;
     inset: 0 0 auto 0;
     z-index: 20;
-    display: flex;
-    justify-content: center;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
     padding: 1.5rem 2.25rem;
     color: var(--text-primary);
   }
 
+  .topbar__brand {
+    justify-self: start;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+    text-decoration: none;
+  }
+
   .topbar__nav {
+    justify-self: center;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
@@ -313,6 +356,7 @@ const emailHref = `mailto:${emailAddress}`;
     letter-spacing: 0.1em;
   }
 
+  /* Hero */
   .hero {
     position: relative;
     height: 100svh;
@@ -357,7 +401,7 @@ const emailHref = `mailto:${emailAddress}`;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 5.5rem 2.25rem 2.25rem;
+    padding: 5.5rem 2.25rem 2.5rem;
   }
 
   .hero__title-group {
@@ -372,14 +416,14 @@ const emailHref = `mailto:${emailAddress}`;
     font-style: italic;
     font-weight: 400;
     font-size: var(--fs-hero);
-    line-height: 0.82;
-    letter-spacing: -0.055em;
-    transform: scaleX(0.84);
+    line-height: 0.84;
+    letter-spacing: -0.035em;
+    transform: scaleX(0.92);
     transform-origin: right center;
   }
 
   .hero__subtitle {
-    margin: 0.7rem 0 0;
+    margin: 0.85rem 0 0;
     font-family: var(--font-sans);
     font-size: var(--fs-ui);
     letter-spacing: 0.12em;
@@ -388,23 +432,22 @@ const emailHref = `mailto:${emailAddress}`;
   }
 
   .hero__socials {
-    display: flex;
-    flex-direction: column;
     align-items: flex-start;
-    gap: 0.55rem;
   }
 
+  /* About : détachement tardif + isolation pour mix-blend-mode: difference */
   .bio-band {
     position: relative;
-    min-height: 310vh;
-    padding-block: 10vh 26vh;
+    min-height: 390vh;
+    padding-block: 10vh 38vh;
+    isolation: isolate;
   }
 
   .bio-band__sticky-track {
     position: sticky;
     top: 0;
     height: 100svh;
-    z-index: 6;
+    z-index: 10;
     pointer-events: none;
     display: flex;
     align-items: flex-start;
@@ -424,7 +467,7 @@ const emailHref = `mailto:${emailAddress}`;
 
   .bio-band__heading {
     margin: 0 0 2.25rem;
-    color: inherit;
+    color: #ffffff;
   }
 
   .bio-band__text {
@@ -432,11 +475,11 @@ const emailHref = `mailto:${emailAddress}`;
     font-family: var(--font-sans);
     font-size: var(--fs-body);
     line-height: 1.65;
-    color: inherit;
+    color: #ffffff;
   }
 
   .bio-band__cta {
-    color: inherit;
+    color: #ffffff;
   }
 
   .bio-band__photos {
@@ -445,7 +488,7 @@ const emailHref = `mailto:${emailAddress}`;
     margin-top: -66vh;
     display: flex;
     flex-direction: column;
-    gap: 7vh;
+    gap: 8vh;
     width: min(1240px, 94vw);
     margin-inline: auto;
   }
@@ -470,24 +513,56 @@ const emailHref = `mailto:${emailAddress}`;
     align-self: flex-end;
   }
 
+  /* Releases : figé au centre + glissement par-dessus */
   .releases-stack {
-    padding-block: 8rem 4rem;
+    position: relative;
+    height: calc(100svh + 320vh);
+    padding-top: 2rem;
   }
 
-  .stack-list {
+  .releases-stack__sticky {
+    position: sticky;
+    top: 0;
+    height: 100svh;
     display: flex;
     flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
   }
 
-  .stack-item {
-    position: sticky;
-    top: 2rem;
-    background: var(--bg-primary);
+  .releases-stack__sticky .section-heading {
+    margin-bottom: 1.5rem;
   }
 
-  .stack-card {
-    width: min(760px, 88vw);
+  .releases-deck {
+    position: relative;
+    width: min(640px, 84vw);
     margin-inline: auto;
+  }
+
+  .release-slide {
+    grid-area: 1 / 1;
+    opacity: 0;
+    transform: translate3d(0, 110%, 0) scale(0.96);
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+    pointer-events: none;
+    z-index: calc(10 + var(--slide-index));
+  }
+
+  .releases-deck {
+    display: grid;
+  }
+
+  .release-slide.is-past {
+    opacity: 0.35;
+    transform: translate3d(0, -4%, 0) scale(0.95);
+    pointer-events: none;
+  }
+
+  .release-slide.is-active {
+    opacity: 1;
+    transform: translate3d(0, 0%, 0) scale(1);
+    pointer-events: auto;
   }
 
   .stack-card__frame {
@@ -508,8 +583,12 @@ const emailHref = `mailto:${emailAddress}`;
     position: absolute;
     left: 50%;
     top: 50%;
-    transform: translate(-50%, -40%);
-    font-size: clamp(1.35rem, 2.6vw, 2.1rem);
+    transform: translate(-50%, -35%);
+    padding: 0.7rem 1.35rem;
+    background: rgba(12, 12, 13, 0.78);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(244, 239, 234, 0.25);
+    font-size: clamp(1rem, 1.8vw, 1.35rem);
     letter-spacing: 0.14em;
     color: var(--text-primary);
     opacity: 0;
@@ -519,7 +598,7 @@ const emailHref = `mailto:${emailAddress}`;
 
   .stack-card__frame:hover img {
     transform: scale(1.03);
-    filter: brightness(0.55);
+    filter: brightness(0.62);
   }
 
   .stack-card__frame:hover .stack-card__listen,
@@ -530,7 +609,7 @@ const emailHref = `mailto:${emailAddress}`;
   }
 
   .stack-card__meta {
-    padding: 0.85rem 0 0;
+    padding: 1.35rem 0 2.25rem;
   }
 
   .release-title {
@@ -541,14 +620,15 @@ const emailHref = `mailto:${emailAddress}`;
     color: var(--text-primary);
   }
 
+  /* Selected works */
   .works-showcase {
-    padding-block: 8rem 4rem;
+    padding-block: 10rem 6rem;
   }
 
   .works-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 3.5rem;
+    gap: 4rem;
     align-items: start;
   }
 
@@ -559,16 +639,18 @@ const emailHref = `mailto:${emailAddress}`;
   .works-preview__panel {
     grid-area: 1 / 1;
     opacity: 0;
+    transform: translateY(14px);
     visibility: hidden;
     pointer-events: none;
-    transition: opacity 0.3s ease, visibility 0s linear 0.3s;
+    transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.35s;
   }
 
   .works-preview__panel.is-active {
     opacity: 1;
+    transform: translateY(0);
     visibility: visible;
     pointer-events: auto;
-    transition: opacity 0.3s ease, visibility 0s linear 0s;
+    transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
   }
 
   .works-preview__image {
@@ -584,9 +666,9 @@ const emailHref = `mailto:${emailAddress}`;
   }
 
   .works-preview__desc {
-    margin: 1rem 0 0;
+    margin: 1.15rem 0 0;
     font-size: var(--fs-ui);
-    line-height: 1.6;
+    line-height: 1.65;
     color: var(--text-secondary);
   }
 
@@ -596,35 +678,69 @@ const emailHref = `mailto:${emailAddress}`;
     padding: 0;
   }
 
+  .works-selector li {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.55s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: calc(var(--i) * 80ms);
+  }
+
+  .works-showcase.is-in-view .works-selector li {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
   .works-selector__item {
     display: flex;
-    align-items: baseline;
-    padding: 1.35rem 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.45rem 0;
     color: var(--text-secondary);
     text-decoration: none;
-    transition: color 0.25s ease;
+    border-bottom: 1px solid rgba(244, 239, 234, 0.08);
+    transition: color 0.25s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .works-selector__item:hover,
   .works-selector__item.is-active {
     color: var(--text-primary);
+    transform: translateX(6px);
   }
 
   .works-selector__title {
     font-family: var(--font-display);
     font-style: italic;
     font-size: var(--fs-work);
-    line-height: 1.05;
+    line-height: 1.08;
+    /* Fix empattements Libre Caslon en mix/hover */
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+  }
+
+  .works-selector__arrow {
+    font-size: 1.35rem;
+    opacity: 0.45;
+    transform: translateX(-4px);
+    transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .works-selector__item:hover .works-selector__arrow,
+  .works-selector__item.is-active .works-selector__arrow {
+    opacity: 1;
+    transform: translateX(0);
   }
 
   .works-footer-link {
-    margin-top: 3rem;
+    margin-top: 3.5rem;
   }
 
+  /* Footer + marquee */
   .site-footer {
-    margin-top: 8rem;
+    margin-top: 11rem;
     background: var(--bg-secondary);
-    padding-top: 5.5rem;
+    padding-top: 6.5rem;
+    padding-bottom: 3rem;
     overflow: hidden;
   }
 
@@ -632,8 +748,8 @@ const emailHref = `mailto:${emailAddress}`;
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
-    gap: 2rem;
-    margin-bottom: 4.5rem;
+    gap: 2.5rem;
+    margin-bottom: 6.5rem;
   }
 
   .back-to-top {
@@ -641,50 +757,67 @@ const emailHref = `mailto:${emailAddress}`;
   }
 
   .site-footer__links {
-    display: flex;
-    flex-direction: column;
     align-items: flex-end;
-    gap: 0.55rem;
   }
 
   .marquee {
     width: 100%;
     overflow: hidden;
-    padding-bottom: 2.5rem;
+    padding-block: 1rem 0.5rem;
   }
 
   .marquee__track {
     display: flex;
-    align-items: center;
-    gap: 3.5rem;
     width: max-content;
-    animation: marquee-scroll 26s linear infinite;
+    will-change: transform;
+    animation: marquee-scroll 28s linear infinite;
+  }
+
+  .marquee__group {
+    display: flex;
+    align-items: center;
+    gap: 4rem;
+    padding-right: 4rem;
+    flex-shrink: 0;
   }
 
   .marquee__word {
     font-family: var(--font-sans);
     font-weight: 600;
-    font-size: clamp(3.5rem, 11vw, 8.5rem);
-    line-height: 0.9;
+    font-size: clamp(3.5rem, 10vw, 8rem);
+    line-height: 1.05;
     letter-spacing: -0.04em;
     text-transform: uppercase;
     color: var(--text-primary);
+    white-space: nowrap;
   }
 
   .marquee__img {
-    height: clamp(3rem, 8vw, 6.5rem);
+    height: clamp(3rem, 7.5vw, 6rem);
     width: auto;
     object-fit: contain;
+    flex-shrink: 0;
   }
 
   @keyframes marquee-scroll {
-    to {
-      transform: translateX(-50%);
+    0% {
+      transform: translate3d(0, 0, 0);
+    }
+    100% {
+      transform: translate3d(-50%, 0, 0);
     }
   }
 
   @media (max-width: 900px) {
+    .topbar {
+      grid-template-columns: auto 1fr;
+      gap: 1rem;
+    }
+    .topbar__spacer {
+      display: none;
+    }
     .topbar__nav {
+      justify-self: end;
       gap: 1.15rem;
     }
     .works-grid {
@@ -703,6 +836,11 @@ const emailHref = `mailto:${emailAddress}`;
     .site-footer__links {
       align-items: flex-start;
     }
+    .stack-card__listen {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, -50%);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -714,8 +852,10 @@ const emailHref = `mailto:${emailAddress}`;
       display: none;
     }
     .bio-band__box,
-    .bio-photo {
+    .bio-photo,
+    .works-selector li {
       transform: none !important;
+      opacity: 1 !important;
     }
   }
 </style>
@@ -727,54 +867,93 @@ const emailHref = `mailto:${emailAddress}`;
   const bioBox = document.querySelector<HTMLElement>('[data-bio-box]');
   const parallaxItems = Array.from(document.querySelectorAll<HTMLElement>('[data-parallax]'));
 
-  if (!prefersReduced) {
-    let ticking = false;
+  const releasesBand = document.querySelector<HTMLElement>('[data-releases-band]');
+  const releaseSlides = Array.from(document.querySelectorAll<HTMLElement>('[data-release-slide]'));
 
-    const updateScrollMotion = () => {
-      const vh = window.innerHeight;
-
-      if (bioBand && bioBox) {
-        const bandRect = bioBand.getBoundingClientRect();
-        const startTop = vh * 0.08;
-        const firstThirdTarget = vh * 0.24;
-        const maxOffset = Math.max(0, firstThirdTarget - startTop);
-
-        const travel = Math.max(1, vh * 0.32);
-        const progress = Math.min(1, Math.max(0, (startTop - bandRect.top) / travel));
-        const currentOffset = progress * maxOffset;
-
-        bioBox.style.setProperty('--bio-offset', `${currentOffset.toFixed(1)}px`);
-      }
-
-      for (const el of parallaxItems) {
-        const rect = el.getBoundingClientRect();
-        const progress = (vh - rect.top) / (vh + rect.height);
-        const speed = Number(el.dataset.speed ?? -140);
-        const offset = (progress - 0.5) * speed;
-        el.style.setProperty('--parallax-y', `${offset.toFixed(1)}px`);
-      }
-
-      ticking = false;
-    };
-
-    const onScroll = () => {
-      if (!ticking) {
-        requestAnimationFrame(updateScrollMotion);
-        ticking = true;
-      }
-    };
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
-    updateScrollMotion();
-  }
-
+  const worksBand = document.querySelector<HTMLElement>('[data-works-band]');
   const items = Array.from(document.querySelectorAll<HTMLElement>('[data-work-index]'));
   const panels = Array.from(document.querySelectorAll<HTMLElement>('[data-work-panel]'));
+
+  // Lissage léger du scroll (ease-out naturel, sans lourdeur)
+  let smoothY = window.scrollY;
+  let targetY = window.scrollY;
+
+  const updateMotion = () => {
+    const vh = window.innerHeight;
+    smoothY += (targetY - smoothY) * 0.14;
+
+    if (bioBand && bioBox) {
+      const bandRect = bioBand.getBoundingClientRect();
+      const startTop = vh * 0.08;
+      const lateTarget = vh * 0.34;
+      const maxOffset = Math.max(0, lateTarget - startTop);
+
+      const totalTravel = Math.max(1, bandRect.height - vh * 0.85);
+      const progress = Math.min(1, Math.max(0, -bandRect.top / totalTravel));
+      const eased = 1 - Math.pow(1 - progress, 2);
+      bioBox.style.setProperty('--bio-offset', `${(eased * maxOffset).toFixed(1)}px`);
+    }
+
+    for (const el of parallaxItems) {
+      const rect = el.getBoundingClientRect();
+      const progress = (vh - rect.top) / (vh + rect.height);
+      const speed = Number(el.dataset.speed ?? -180);
+      const offset = (progress - 0.5) * speed;
+      el.style.setProperty('--parallax-y', `${offset.toFixed(1)}px`);
+    }
+
+    if (releasesBand && releaseSlides.length > 0) {
+      const rect = releasesBand.getBoundingClientRect();
+      const scrollable = Math.max(1, rect.height - vh);
+      const progress = Math.min(1, Math.max(0, -rect.top / scrollable));
+      const activeIndex = Math.min(
+        releaseSlides.length - 1,
+        Math.floor(progress * releaseSlides.length)
+      );
+
+      releaseSlides.forEach((slide, idx) => {
+        slide.classList.toggle('is-active', idx === activeIndex);
+        slide.classList.toggle('is-past', idx < activeIndex);
+      });
+    }
+
+    if (Math.abs(targetY - smoothY) > 0.5 || !prefersReduced) {
+      requestAnimationFrame(updateMotion);
+    }
+  };
+
+  if (!prefersReduced) {
+    window.addEventListener(
+      'scroll',
+      () => {
+        targetY = window.scrollY;
+      },
+      { passive: true }
+    );
+    requestAnimationFrame(updateMotion);
+  }
+
+  // Animation d'entrée légère pour Selected works
+  if (worksBand) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            worksBand.classList.add('is-in-view');
+            observer.disconnect();
+          }
+        }
+      },
+      { threshold: 0.2 }
+    );
+    observer.observe(worksBand);
+  }
+
   const setActiveWork = (index: number) => {
     items.forEach((el, i) => el.classList.toggle('is-active', i === index));
     panels.forEach((el, i) => el.classList.toggle('is-active', i === index));
   };
+
   items.forEach((el) => {
     const idx = Number(el.dataset.workIndex);
     el.addEventListener('mouseenter', () => setActiveWork(idx));
