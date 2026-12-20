@@ -26,7 +26,7 @@ const releases = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/releases' }),
   schema: z.object({
     title: z.string(),
-    type: z.enum(['Album', 'EP', 'Single']),
+    type: z.enum(['Album', 'EP', 'Single', 'Live']), // Tri par type de sortie
     releaseDate: z.coerce.date(),
     cover: z.string(), // Ex: "/images/releases/pochette.webp"
     description: z.string().optional(), // Texte court sous le titre / sur la fiche
