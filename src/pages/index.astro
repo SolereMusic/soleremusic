@@ -13,47 +13,323 @@ const latestReleases = releases
   .slice(0, 3);
 ---
 
-<Layout title="Solere — Compositeur">
-  <section class="hero reveal">
-    <h1>Solere</h1>
+<Layout title="Solere — Official website">
+  <section class="hero reveal" data-reveal style="--delay: 0ms;">
+    <p class="eyebrow">Compositeur &amp; interprète</p>
+    <h1 class="hero__title">Solere</h1>
     <p class="lead">
-      Compositeur de musique mixte, instrumentale et électronique. Exploration du timbre acoustique,
+      Musique mixte, instrumentale et électronique. Exploration du timbre acoustique,
       de la spatialisation et de la synthèse en temps réel.
     </p>
-    <p><a href="/about">Lire la biographie complète →</a></p>
+    <div class="hero__actions">
+      <a class="cta" href="/about">Lire la biographie complète →</a>
+      <a class="cta cta--ghost" href="/works">Explorer les œuvres</a>
+    </div>
   </section>
 
-  <section class="reveal" style="margin-top: 4rem;">
-    <div style="display: flex; justify-content: space-between; align-items: baseline;">
-      <h2>Sélection d'œuvres</h2>
+  <section class="section" data-reveal style="--delay: 60ms;">
+    <div class="section__head">
+      <h2>Sélection d’œuvres</h2>
       <a href="/works">Tout le catalogue →</a>
     </div>
-    <div style="display: grid; gap: 1.25rem; margin-top: 1.5rem;">
-      {featuredWorks.map((work) => (
-        <a href={`/works/${work.id}`} style="text-decoration: none; color: inherit; border: 1px solid var(--border); padding: 1.25rem; border-radius: 8px;">
-          <small style="color: var(--muted);">{work.data.date.getFullYear()} · {work.data.categories.join(', ')}</small>
-          <h3 style="margin: 0.25rem 0;">{work.data.title}</h3>
-          <p style="margin: 0; color: var(--muted);">{work.data.instrumentation}</p>
+
+    <div class="works-list">
+      {featuredWorks.map((work, index) => (
+        <a
+          href={`/works/${work.id}`}
+          class="work-card"
+          data-reveal
+          style={`--delay: ${Math.min(index * 70, 280)}ms;`}
+        >
+          <span class="work-card__meta">
+            {work.data.date.getFullYear()} · {work.data.categories.join(', ')}
+          </span>
+          <h3 class="work-card__title">{work.data.title}</h3>
+          <p class="work-card__sub">{work.data.instrumentation}</p>
         </a>
       ))}
     </div>
   </section>
 
-  <section class="reveal" style="margin-top: 4rem;">
-    <div style="display: flex; justify-content: space-between; align-items: baseline;">
-      <h2>Dernières releases</h2>
-      <a href="/releases">Toutes les releases →</a>
+  <section class="section" data-reveal style="--delay: 80ms;">
+    <div class="section__head">
+      <h2>Dernières sorties</h2>
+      <a href="/releases">Toutes les sorties →</a>
     </div>
-    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
-      {latestReleases.map((release) => (
-        <article style="border: 1px solid var(--border); padding: 1rem; border-radius: 8px;">
-          <small style="color: var(--muted);">{release.data.type} · {release.data.releaseDate.getFullYear()}</small>
-          <h3 style="margin: 0.25rem 0 0.75rem;">{release.data.title}</h3>
-          {release.data.links?.bandcamp && (
-            <a href={release.data.links.bandcamp} target="_blank" rel="noopener">Écouter →</a>
-          )}
+
+    <div class="releases-grid">
+      {latestReleases.map((release, index) => (
+        <article
+          class="release-card"
+          data-reveal
+          style={`--delay: ${Math.min(index * 80, 240)}ms;`}
+        >
+          <a href={`/releases/${release.id}`} class="release-card__media">
+            {release.data.cover && (
+              <img
+                src={release.data.cover}
+                alt={release.data.title}
+                loading="lazy"
+              />
+            )}
+          </a>
+          <div class="release-card__body">
+            <span class="release-card__meta">
+              {release.data.type} · {release.data.releaseDate.getFullYear()}
+            </span>
+            <h3 class="release-card__title">
+              <a href={`/releases/${release.id}`}>{release.data.title}</a>
+            </h3>
+            {release.data.links?.bandcamp && (
+              <a
+                class="release-card__link"
+                href={release.data.links.bandcamp}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Écouter →
+              </a>
+            )}
+          </div>
         </article>
       ))}
     </div>
   </section>
 </Layout>
+
+<style>
+  .eyebrow {
+    margin: 0 0 0.75rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    opacity: 0.65;
+  }
+
+  .hero__title {
+    margin: 0;
+    font-size: clamp(3.5rem, 11vw, 7.5rem);
+  }
+
+  .lead {
+    max-width: 58ch;
+    margin: 1.25rem 0 0;
+    font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+    opacity: 0.88;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem 1.25rem;
+    align-items: center;
+    margin-top: 1.75rem;
+  }
+
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.65rem 1.1rem;
+    border-radius: 999px;
+    border: 1px solid rgba(11, 13, 16, 0.22);
+    color: inherit;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+  }
+
+  .cta:hover {
+    transform: translateY(-2px);
+    background-color: rgba(11, 13, 16, 0.05);
+  }
+
+  .cta--ghost {
+    border-color: transparent;
+    padding-inline: 0.25rem;
+    opacity: 0.75;
+  }
+
+  .cta--ghost:hover {
+    background-color: transparent;
+    opacity: 1;
+  }
+
+  .section {
+    margin-top: clamp(3.5rem, 8vw, 5.5rem);
+  }
+
+  .section__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid rgba(11, 13, 16, 0.12);
+  }
+
+  .section__head h2 {
+    margin: 0;
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  }
+
+  .section__head a {
+    font-size: 0.9rem;
+    color: inherit;
+    text-decoration: none;
+    opacity: 0.75;
+    white-space: nowrap;
+  }
+
+  .section__head a:hover {
+    opacity: 1;
+    text-decoration: underline;
+    text-underline-offset: 0.25rem;
+  }
+
+  .works-list {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .work-card {
+    display: block;
+    padding: 1.25rem 1.35rem;
+    border: 1px solid rgba(11, 13, 16, 0.12);
+    border-radius: 10px;
+    color: inherit;
+    text-decoration: none;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+  }
+
+  .work-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(11, 13, 16, 0.35);
+  }
+
+  .work-card__meta,
+  .release-card__meta {
+    display: block;
+    font-size: 0.8rem;
+    opacity: 0.65;
+  }
+
+  .work-card__title {
+    margin: 0.3rem 0 0.25rem;
+    font-size: clamp(1.5rem, 2.8vw, 2rem);
+  }
+
+  .work-card__sub {
+    margin: 0;
+    font-size: 0.92rem;
+    opacity: 0.78;
+  }
+
+  .releases-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .release-card {
+    border: 1px solid rgba(11, 13, 16, 0.12);
+    border-radius: 10px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.35);
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .release-card:hover {
+    transform: translateY(-3px);
+  }
+
+  .release-card__media {
+    display: block;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: rgba(11, 13, 16, 0.05);
+  }
+
+  .release-card__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .release-card:hover .release-card__media img {
+    transform: scale(1.03);
+  }
+
+  .release-card__body {
+    padding: 1rem 1.1rem 1.15rem;
+  }
+
+  .release-card__title {
+    margin: 0.3rem 0 0.65rem;
+    font-size: 1.45rem;
+  }
+
+  .release-card__title a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .release-card__link {
+    font-size: 0.88rem;
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.25rem;
+  }
+
+  /* Animations natives d'apparition (jamais bloquées en invisible) */
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms),
+      transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms);
+  }
+
+  [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-reveal] {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    .cta,
+    .work-card,
+    .release-card,
+    .release-card__media img {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const targets = document.querySelectorAll('[data-reveal]');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.05, rootMargin: '0px 0px -24px 0px' }
+    );
+    targets.forEach((el) => io.observe(el));
+  } else {
+    targets.forEach((el) => el.classList.add('is-visible'));
+  }
+</script>
