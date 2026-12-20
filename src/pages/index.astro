@@ -2,6 +2,12 @@
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import heroSolere from '../assets/hero-solere.webp';
+import bio1 from '../assets/bio/bio-1.webp';
+import bio2 from '../assets/bio/bio-2.webp';
+import bio3 from '../assets/bio/bio-3.webp';
+import bio4 from '../assets/bio/bio-4.webp';
+import bio5 from '../assets/bio/bio-5.webp';
+import bio6 from '../assets/bio/bio-6.webp';
 import SlotLink from '../components/SlotLink.astro';
 
 const allWorks = await getCollection('works');
@@ -16,12 +22,12 @@ const featuredReleases = allReleases
   .sort((a, b) => b.data.releaseDate.valueOf() - a.data.releaseDate.valueOf());
 
 const bioPhotos = [
-  { src: '/images/bio-1.webp', alt: 'Solere en live', side: 'left', speed: -120, width: '25vw', offsetTop: '0vh' },
-  { src: '/images/bio-2.webp', alt: 'Performance scénique', side: 'right', speed: -185, width: '31vw', offsetTop: '14vh' },
-  { src: '/images/bio-3.webp', alt: 'Studio et synthèse', side: 'left', speed: -145, width: '23vw', offsetTop: '22vh' },
-  { src: '/images/bio-4.webp', alt: 'Ensemble instrumental', side: 'right', speed: -210, width: '29vw', offsetTop: '18vh' },
-  { src: '/images/bio-5.webp', alt: 'Clavier et électronique', side: 'left', speed: -135, width: '26vw', offsetTop: '24vh' },
-  { src: '/images/bio-6.webp', alt: 'Live visuel', side: 'right', speed: -165, width: '22vw', offsetTop: '16vh' },
+  { src: bio1, alt: 'Solere en live', side: 'left', speed: -120, width: '25vw', offsetTop: '0vh' },
+  { src: bio2, alt: 'Performance scénique', side: 'right', speed: -185, width: '31vw', offsetTop: '14vh' },
+  { src: bio3, alt: 'Studio et synthèse', side: 'left', speed: -145, width: '23vw', offsetTop: '22vh' },
+  { src: bio4, alt: 'Ensemble instrumental', side: 'right', speed: -210, width: '29vw', offsetTop: '18vh' },
+  { src: bio5, alt: 'Clavier et électronique', side: 'left', speed: -135, width: '26vw', offsetTop: '24vh' },
+  { src: bio6, alt: 'Live visuel', side: 'right', speed: -165, width: '22vw', offsetTop: '16vh' },
 ];
 
 const marqueeItems = [
@@ -97,7 +103,7 @@ const emailHref = `mailto:${emailAddress}`;
       </div>
     </section>
 
-    <!-- 3. About : titre grand Caslon, sticky dans le 1er tiers, inversion sur photos -->
+    <!-- 3. About : photos dans src/assets/bio/ optimisées par <Image> -->
     <section class="bio-band" aria-label="About" data-bio-band>
       <div class="bio-band__sticky-track">
         <div class="bio-band__box" data-bio-box>
@@ -119,13 +125,19 @@ const emailHref = `mailto:${emailAddress}`;
             data-speed={photo.speed}
             style={`width: ${photo.width}; margin-top: ${photo.offsetTop};`}
           >
-            <img src={photo.src} alt={photo.alt} loading="lazy" />
+            <Image
+              src={photo.src}
+              alt={photo.alt}
+              widths={[400, 720, 1080]}
+              sizes="(max-width: 900px) 44vw, 31vw"
+              loading="lazy"
+            />
           </figure>
         ))}
       </div>
     </section>
 
-    <!-- 4. Releases : pochettes carrées, superposition sans trou, lien Listen centré -->
+    <!-- 4. Releases -->
     <section class="releases-stack" aria-label="Releases">
       <div class="container">
         <h2 class="section-heading">Releases</h2>
@@ -155,7 +167,7 @@ const emailHref = `mailto:${emailAddress}`;
       </div>
     </section>
 
-    <!-- 5. Works : sélecteur sans années, aperçu stable sans décalage -->
+    <!-- 5. Works -->
     <section class="works-showcase" aria-label="Selected works">
       <div class="container">
         <h2 class="section-heading">Selected works</h2>
@@ -196,7 +208,7 @@ const emailHref = `mailto:${emailAddress}`;
       </div>
     </section>
 
-    <!-- 6. Footer + marquee infini SOLERE / PNG -->
+    <!-- 6. Footer + marquee -->
     <footer class="site-footer">
       <div class="container site-footer__top">
         <SlotLink href="#top" label="Back to top" arrow="right" class="back-to-top" />
@@ -234,7 +246,6 @@ const emailHref = `mailto:${emailAddress}`;
     --font-display: 'Libre Caslon Condensed', Georgia, serif;
     --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 
-    /* Échelle typographique homogène (5 niveaux) */
     --fs-hero: clamp(6.5rem, 22vw, 19rem);
     --fs-section: clamp(3rem, 6.8vw, 5.8rem);
     --fs-work: clamp(2.1rem, 3.8vw, 3.2rem);
@@ -282,7 +293,6 @@ const emailHref = `mailto:${emailAddress}`;
     color: var(--text-primary);
   }
 
-  /* Menu bar non-sticky centré, sans flèches */
   .topbar {
     position: absolute;
     inset: 0 0 auto 0;
@@ -306,7 +316,6 @@ const emailHref = `mailto:${emailAddress}`;
     letter-spacing: 0.1em;
   }
 
-  /* Hero */
   .hero {
     position: relative;
     height: 100svh;
@@ -388,7 +397,6 @@ const emailHref = `mailto:${emailAddress}`;
     gap: 0.55rem;
   }
 
-  /* About : sticky dans le 1er tiers, inversion de couleurs au passage sur les photos */
   .bio-band {
     position: relative;
     min-height: 310vh;
@@ -465,7 +473,6 @@ const emailHref = `mailto:${emailAddress}`;
     align-self: flex-end;
   }
 
-  /* Releases : carrées, sans bordure, empilées sans trou */
   .releases-stack {
     padding-block: 8rem 4rem;
   }
@@ -537,7 +544,6 @@ const emailHref = `mailto:${emailAddress}`;
     color: var(--text-primary);
   }
 
-  /* Works : sans années, superposition en grille sans décalage */
   .works-showcase {
     padding-block: 8rem 4rem;
   }
@@ -618,7 +624,6 @@ const emailHref = `mailto:${emailAddress}`;
     margin-top: 3rem;
   }
 
-  /* Footer + espace accru avec la section précédente */
   .site-footer {
     margin-top: 8rem;
     background: var(--bg-secondary);
@@ -731,7 +736,6 @@ const emailHref = `mailto:${emailAddress}`;
     const updateScrollMotion = () => {
       const vh = window.innerHeight;
 
-      // About : démarre en haut, se fixe dans le 1er tiers (~24vh), décroche plus tard
       if (bioBand && bioBox) {
         const bandRect = bioBand.getBoundingClientRect();
         const startTop = vh * 0.08;
@@ -745,7 +749,6 @@ const emailHref = `mailto:${emailAddress}`;
         bioBox.style.setProperty('--bio-offset', `${currentOffset.toFixed(1)}px`);
       }
 
-      // Parallaxe photos
       for (const el of parallaxItems) {
         const rect = el.getBoundingClientRect();
         const progress = (vh - rect.top) / (vh + rect.height);
@@ -769,7 +772,6 @@ const emailHref = `mailto:${emailAddress}`;
     updateScrollMotion();
   }
 
-  // Sélecteur Works sans décalage
   const items = Array.from(document.querySelectorAll<HTMLElement>('[data-work-index]'));
   const panels = Array.from(document.querySelectorAll<HTMLElement>('[data-work-panel]'));
   const setActiveWork = (index: number) => {
