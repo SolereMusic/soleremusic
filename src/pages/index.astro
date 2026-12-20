@@ -23,12 +23,12 @@ const featuredReleases = allReleases
   .sort((a, b) => b.data.releaseDate.valueOf() - a.data.releaseDate.valueOf());
 
 const bioPhotos = [
-  { src: bio1, alt: 'Solere en live', side: 'left', speed: -140, width: '26vw', offsetTop: '0vh' },
+  { src: bio1, alt: 'Solere en live', side: 'left', speed: -120, width: '26vw', offsetTop: '0vh' },
   { src: bio2, alt: 'Performance scénique', side: 'right', speed: -260, width: '32vw', offsetTop: '14vh' },
-  { src: bio3, alt: 'Studio et synthèse', side: 'left', speed: -190, width: '24vw', offsetTop: '22vh' },
-  { src: bio4, alt: 'Ensemble instrumental', side: 'right', speed: -310, width: '30vw', offsetTop: '18vh' },
-  { src: bio5, alt: 'Clavier et électronique', side: 'left', speed: -165, width: '27vw', offsetTop: '24vh' },
-  { src: bio6, alt: 'Live visuel', side: 'right', speed: -230, width: '23vw', offsetTop: '16vh' },
+  { src: bio3, alt: 'Studio et synthèse', side: 'left', speed: -180, width: '24vw', offsetTop: '22vh' },
+  { src: bio4, alt: 'Ensemble instrumental', side: 'right', speed: -320, width: '30vw', offsetTop: '18vh' },
+  { src: bio5, alt: 'Clavier et électronique', side: 'left', speed: -155, width: '27vw', offsetTop: '24vh' },
+  { src: bio6, alt: 'Live visuel', side: 'right', speed: -240, width: '23vw', offsetTop: '16vh' },
 ];
 
 const marqueeItems = [
@@ -60,9 +60,9 @@ const emailHref = `mailto:${emailAddress}`;
     />
   </head>
   <body id="top">
-    <!-- 1. Menu bar : Solere à gauche, reste centré -->
+    <!-- 1. Menu bar : Solere aligné à gauche, même style que les autres liens -->
     <header class="topbar">
-      <a href="/" class="topbar__brand">Solere</a>
+      <SlotLink href="/" label="Solere" arrow="none" class="topbar__item topbar__brand" />
       <nav class="topbar__nav" aria-label="Primary">
         <SlotLink href="/about" label="Biography" arrow="none" class="topbar__item" />
         <SlotLink href="/releases" label="Releases" arrow="none" class="topbar__item" />
@@ -105,7 +105,7 @@ const emailHref = `mailto:${emailAddress}`;
       </div>
     </section>
 
-    <!-- 3. About : détachement tardif + inversion difference réelle + parallaxe -->
+    <!-- 3. About : texte fixe, détachement en toute fin, inversion difference réelle, parallaxe sur les photos -->
     <section class="bio-band" aria-label="About" data-bio-band>
       <div class="bio-band__sticky-track">
         <div class="bio-band__box" data-bio-box>
@@ -139,7 +139,7 @@ const emailHref = `mailto:${emailAddress}`;
       </div>
     </section>
 
-    <!-- 4. Releases : deck figé au centre + respiration + lien Listen -->
+    <!-- 4. Releases : figé au centre, pas de résidu du titre précédent, lien Listen toujours accessible -->
     <section class="releases-stack" aria-label="Releases" data-releases-band>
       <div class="releases-stack__sticky">
         <div class="container">
@@ -158,6 +158,7 @@ const emailHref = `mailto:${emailAddress}`;
                   {release.data.cover && (
                     <img src={mediaUrl(release.data.cover)} alt={release.data.title} loading="lazy" />
                   )}
+                  <a href={`/releases/${release.id}`} class="stack-card__overlay-link" aria-label={`Listen to ${release.data.title}`}></a>
                   <SlotLink
                     href={`/releases/${release.id}`}
                     label="Listen"
@@ -175,8 +176,8 @@ const emailHref = `mailto:${emailAddress}`;
       </div>
     </section>
 
-    <!-- 5. Selected works : animation légère + flèche + correction empattement -->
-    <section class="works-showcase" aria-label="Selected works" data-works-band>
+    <!-- 5. Selected works : sans séparateurs ni décalage d'animation -->
+    <section class="works-showcase" aria-label="Selected works">
       <div class="container">
         <h2 class="section-heading">Selected works</h2>
 
@@ -199,7 +200,7 @@ const emailHref = `mailto:${emailAddress}`;
 
           <ul class="works-selector">
             {featuredWorks.map((work, i) => (
-              <li style={`--i: ${i};`}>
+              <li>
                 <a
                   href={`/works/${work.id}`}
                   class:list={['works-selector__item', i === 0 && 'is-active']}
@@ -219,7 +220,7 @@ const emailHref = `mailto:${emailAddress}`;
       </div>
     </section>
 
-    <!-- 6. Footer + marquee fluide -->
+    <!-- 6. Footer + marquee sans flash -->
     <footer class="site-footer">
       <div class="container site-footer__top">
         <SlotLink href="#top" label="Back to top" arrow="up" class="back-to-top" />
@@ -230,7 +231,7 @@ const emailHref = `mailto:${emailAddress}`;
       </div>
 
       <div class="marquee" aria-hidden="true">
-        <div class="marquee__track" data-marquee-track>
+        <div class="marquee__track">
           <div class="marquee__group">
             {marqueeItems.map((item) =>
               item.type === 'text' ? (
@@ -280,7 +281,6 @@ const emailHref = `mailto:${emailAddress}`;
   }
 
   html {
-    scroll-behavior: smooth;
     background: var(--bg-primary);
     color: var(--text-primary);
     font-family: var(--font-sans);
@@ -321,7 +321,7 @@ const emailHref = `mailto:${emailAddress}`;
     color: var(--text-primary);
   }
 
-  /* Menu bar : Solere à gauche, nav centrée */
+  /* Menu bar */
   .topbar {
     position: absolute;
     inset: 0 0 auto 0;
@@ -335,12 +335,6 @@ const emailHref = `mailto:${emailAddress}`;
 
   .topbar__brand {
     justify-self: start;
-    font-family: var(--font-display);
-    font-style: italic;
-    font-size: 1.5rem;
-    letter-spacing: -0.02em;
-    color: var(--text-primary);
-    text-decoration: none;
   }
 
   .topbar__nav {
@@ -435,12 +429,11 @@ const emailHref = `mailto:${emailAddress}`;
     align-items: flex-start;
   }
 
-  /* About : détachement tardif + isolation pour mix-blend-mode: difference */
+  /* About : sans isolation sur le parent, texte fixe, détachement en fin de section */
   .bio-band {
     position: relative;
-    min-height: 390vh;
-    padding-block: 10vh 38vh;
-    isolation: isolate;
+    min-height: 360vh;
+    padding-block: 10vh 28vh;
   }
 
   .bio-band__sticky-track {
@@ -450,9 +443,9 @@ const emailHref = `mailto:${emailAddress}`;
     z-index: 10;
     pointer-events: none;
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: center;
-    padding: 8vh 1.5rem 0;
+    padding: 0 1.5rem;
   }
 
   .bio-band__box {
@@ -461,8 +454,8 @@ const emailHref = `mailto:${emailAddress}`;
     pointer-events: auto;
     mix-blend-mode: difference;
     color: #ffffff;
-    transform: translateY(var(--bio-offset, 0px));
-    will-change: transform;
+    opacity: var(--bio-opacity, 1);
+    transition: opacity 0.25s ease;
   }
 
   .bio-band__heading {
@@ -485,7 +478,7 @@ const emailHref = `mailto:${emailAddress}`;
   .bio-band__photos {
     position: relative;
     z-index: 2;
-    margin-top: -66vh;
+    margin-top: -85vh;
     display: flex;
     flex-direction: column;
     gap: 8vh;
@@ -497,7 +490,6 @@ const emailHref = `mailto:${emailAddress}`;
     margin: 0;
     background: var(--bg-secondary);
     transform: translate3d(0, var(--parallax-y, 0px), 0);
-    will-change: transform;
   }
 
   .bio-photo img {
@@ -513,7 +505,7 @@ const emailHref = `mailto:${emailAddress}`;
     align-self: flex-end;
   }
 
-  /* Releases : figé au centre + glissement par-dessus */
+  /* Releases */
   .releases-stack {
     position: relative;
     height: calc(100svh + 320vh);
@@ -528,6 +520,7 @@ const emailHref = `mailto:${emailAddress}`;
     flex-direction: column;
     justify-content: center;
     overflow: hidden;
+    background: var(--bg-primary);
   }
 
   .releases-stack__sticky .section-heading {
@@ -535,6 +528,7 @@ const emailHref = `mailto:${emailAddress}`;
   }
 
   .releases-deck {
+    display: grid;
     position: relative;
     width: min(640px, 84vw);
     margin-inline: auto;
@@ -543,25 +537,19 @@ const emailHref = `mailto:${emailAddress}`;
   .release-slide {
     grid-area: 1 / 1;
     opacity: 0;
-    transform: translate3d(0, 110%, 0) scale(0.96);
-    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+    visibility: hidden;
+    transform: translate3d(0, 100%, 0);
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, visibility 0s linear 0.55s;
     pointer-events: none;
     z-index: calc(10 + var(--slide-index));
-  }
-
-  .releases-deck {
-    display: grid;
-  }
-
-  .release-slide.is-past {
-    opacity: 0.35;
-    transform: translate3d(0, -4%, 0) scale(0.95);
-    pointer-events: none;
+    background: var(--bg-primary);
   }
 
   .release-slide.is-active {
     opacity: 1;
-    transform: translate3d(0, 0%, 0) scale(1);
+    visibility: visible;
+    transform: translate3d(0, 0%, 0);
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, visibility 0s linear 0s;
     pointer-events: auto;
   }
 
@@ -579,32 +567,36 @@ const emailHref = `mailto:${emailAddress}`;
     transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
   }
 
+  .stack-card__overlay-link {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
   .stack-card__listen {
     position: absolute;
     left: 50%;
     top: 50%;
+    z-index: 2;
     transform: translate(-50%, -35%);
     padding: 0.7rem 1.35rem;
-    background: rgba(12, 12, 13, 0.78);
-    backdrop-filter: blur(6px);
+    background: rgba(12, 12, 13, 0.82);
     border: 1px solid rgba(244, 239, 234, 0.25);
     font-size: clamp(1rem, 1.8vw, 1.35rem);
     letter-spacing: 0.14em;
     color: var(--text-primary);
     opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 0.28s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .stack-card__frame:hover img {
     transform: scale(1.03);
-    filter: brightness(0.62);
+    filter: brightness(0.6);
   }
 
   .stack-card__frame:hover .stack-card__listen,
   .stack-card__frame:focus-within .stack-card__listen {
     opacity: 1;
-    pointer-events: auto;
     transform: translate(-50%, -50%);
   }
 
@@ -639,18 +631,16 @@ const emailHref = `mailto:${emailAddress}`;
   .works-preview__panel {
     grid-area: 1 / 1;
     opacity: 0;
-    transform: translateY(14px);
     visibility: hidden;
     pointer-events: none;
-    transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.35s;
+    transition: opacity 0.3s ease, visibility 0s linear 0.3s;
   }
 
   .works-preview__panel.is-active {
     opacity: 1;
-    transform: translateY(0);
     visibility: visible;
     pointer-events: auto;
-    transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
+    transition: opacity 0.3s ease, visibility 0s linear 0s;
   }
 
   .works-preview__image {
@@ -678,18 +668,6 @@ const emailHref = `mailto:${emailAddress}`;
     padding: 0;
   }
 
-  .works-selector li {
-    opacity: 0;
-    transform: translateY(16px);
-    transition: opacity 0.55s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-    transition-delay: calc(var(--i) * 80ms);
-  }
-
-  .works-showcase.is-in-view .works-selector li {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
   .works-selector__item {
     display: flex;
     align-items: center;
@@ -698,14 +676,12 @@ const emailHref = `mailto:${emailAddress}`;
     padding: 1.45rem 0;
     color: var(--text-secondary);
     text-decoration: none;
-    border-bottom: 1px solid rgba(244, 239, 234, 0.08);
-    transition: color 0.25s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: color 0.22s ease;
   }
 
   .works-selector__item:hover,
   .works-selector__item.is-active {
     color: var(--text-primary);
-    transform: translateX(6px);
   }
 
   .works-selector__title {
@@ -713,7 +689,6 @@ const emailHref = `mailto:${emailAddress}`;
     font-style: italic;
     font-size: var(--fs-work);
     line-height: 1.08;
-    /* Fix empattements Libre Caslon en mix/hover */
     -webkit-font-smoothing: antialiased;
     text-rendering: geometricPrecision;
   }
@@ -721,14 +696,12 @@ const emailHref = `mailto:${emailAddress}`;
   .works-selector__arrow {
     font-size: 1.35rem;
     opacity: 0.45;
-    transform: translateX(-4px);
-    transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 0.22s ease;
   }
 
   .works-selector__item:hover .works-selector__arrow,
   .works-selector__item.is-active .works-selector__arrow {
     opacity: 1;
-    transform: translateX(0);
   }
 
   .works-footer-link {
@@ -769,8 +742,8 @@ const emailHref = `mailto:${emailAddress}`;
   .marquee__track {
     display: flex;
     width: max-content;
-    will-change: transform;
-    animation: marquee-scroll 28s linear infinite;
+    backface-visibility: hidden;
+    animation: marquee-scroll 30s linear infinite;
   }
 
   .marquee__group {
@@ -838,7 +811,6 @@ const emailHref = `mailto:${emailAddress}`;
     }
     .stack-card__listen {
       opacity: 1;
-      pointer-events: auto;
       transform: translate(-50%, -50%);
     }
   }
@@ -851,11 +823,8 @@ const emailHref = `mailto:${emailAddress}`;
     .hero__curtain {
       display: none;
     }
-    .bio-band__box,
-    .bio-photo,
-    .works-selector li {
+    .bio-photo {
       transform: none !important;
-      opacity: 1 !important;
     }
   }
 </style>
@@ -870,28 +839,28 @@ const emailHref = `mailto:${emailAddress}`;
   const releasesBand = document.querySelector<HTMLElement>('[data-releases-band]');
   const releaseSlides = Array.from(document.querySelectorAll<HTMLElement>('[data-release-slide]'));
 
-  const worksBand = document.querySelector<HTMLElement>('[data-works-band]');
   const items = Array.from(document.querySelectorAll<HTMLElement>('[data-work-index]'));
   const panels = Array.from(document.querySelectorAll<HTMLElement>('[data-work-panel]'));
 
-  // Lissage léger du scroll (ease-out naturel, sans lourdeur)
-  let smoothY = window.scrollY;
-  let targetY = window.scrollY;
+  // Lissage léger de la position de scroll (ease-out naturel)
+  let currentScroll = window.scrollY;
+  let rafId = 0;
 
-  const updateMotion = () => {
+  const tick = () => {
+    const targetScroll = window.scrollY;
+    currentScroll += (targetScroll - currentScroll) * 0.12;
     const vh = window.innerHeight;
-    smoothY += (targetY - smoothY) * 0.14;
 
     if (bioBand && bioBox) {
       const bandRect = bioBand.getBoundingClientRect();
-      const startTop = vh * 0.08;
-      const lateTarget = vh * 0.34;
-      const maxOffset = Math.max(0, lateTarget - startTop);
-
-      const totalTravel = Math.max(1, bandRect.height - vh * 0.85);
-      const progress = Math.min(1, Math.max(0, -bandRect.top / totalTravel));
-      const eased = 1 - Math.pow(1 - progress, 2);
-      bioBox.style.setProperty('--bio-offset', `${(eased * maxOffset).toFixed(1)}px`);
+      // Le texte reste fixe et ne se détache qu'à la toute fin de la section
+      const endFadeStart = -bandRect.height + vh * 1.15;
+      const endFadeEnd = -bandRect.height + vh * 0.72;
+      const fadeProgress =
+        bandRect.top < endFadeStart
+          ? Math.max(0, Math.min(1, (bandRect.top - endFadeEnd) / (endFadeStart - endFadeEnd)))
+          : 1;
+      bioBox.style.setProperty('--bio-opacity', fadeProgress.toFixed(3));
     }
 
     for (const el of parallaxItems) {
@@ -913,41 +882,29 @@ const emailHref = `mailto:${emailAddress}`;
 
       releaseSlides.forEach((slide, idx) => {
         slide.classList.toggle('is-active', idx === activeIndex);
-        slide.classList.toggle('is-past', idx < activeIndex);
       });
     }
 
-    if (Math.abs(targetY - smoothY) > 0.5 || !prefersReduced) {
-      requestAnimationFrame(updateMotion);
+    if (!prefersReduced) {
+      rafId = requestAnimationFrame(tick);
     }
   };
 
   if (!prefersReduced) {
-    window.addEventListener(
-      'scroll',
-      () => {
-        targetY = window.scrollY;
-      },
-      { passive: true }
-    );
-    requestAnimationFrame(updateMotion);
+    rafId = requestAnimationFrame(tick);
   }
 
-  // Animation d'entrée légère pour Selected works
-  if (worksBand) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            worksBand.classList.add('is-in-view');
-            observer.disconnect();
-          }
-        }
-      },
-      { threshold: 0.2 }
-    );
-    observer.observe(worksBand);
-  }
+  // Smooth scroll léger sur les ancres (#top)
+  document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener('click', (e) => {
+      const id = anchor.getAttribute('href');
+      if (!id || id === '#') return;
+      const target = document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
 
   const setActiveWork = (index: number) => {
     items.forEach((el, i) => el.classList.toggle('is-active', i === index));
