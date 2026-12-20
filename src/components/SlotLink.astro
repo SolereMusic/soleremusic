@@ -3,17 +3,27 @@ interface Props {
   href: string;
   label: string;
   external?: boolean;
+  arrow?: 'none' | 'auto' | 'right' | 'diagonal';
   class?: string;
 }
 
-const { href, label, external = false, class: className = '' } = Astro.props;
+const {
+  href,
+  label,
+  external = false,
+  arrow = 'auto',
+  class: className = '',
+} = Astro.props;
+
+const resolvedArrow =
+  arrow === 'auto' ? (external ? 'diagonal' : 'right') : arrow;
 ---
 
 <a
   href={href}
   target={external ? '_blank' : undefined}
   rel={external ? 'noopener noreferrer' : undefined}
-  class:list={['slot-link', className]}
+  class:list={['slot-link', `slot-link--arrow-${resolvedArrow}`, className]}
 >
   <span class="slot-link__clip" aria-hidden="true">
     <span class="slot-link__track">
@@ -21,21 +31,40 @@ const { href, label, external = false, class: className = '' } = Astro.props;
       <span>{label}</span>
     </span>
   </span>
-  <span class="sr-only">{label}</span>
-  {external && (
-    <span class="slot-link__arrow" aria-hidden="true">↗</span>
+
+  {resolvedArrow === 'diagonal' && (
+    <span class="arrow-clip arrow-clip--diag" aria-hidden="true">
+      <span class="arrow-track arrow-track--diag">
+        <span>↗</span>
+        <span>↗</span>
+      </span>
+    </span>
   )}
+
+  {resolvedArrow === 'right' && (
+    <span class="arrow-clip arrow-clip--right" aria-hidden="true">
+      <span class="arrow-track arrow-track--right">
+        <span>→</span>
+        <span>→</span>
+      </span>
+    </span>
+  )}
+
+  <span class="sr-only">{label}</span>
 </a>
 
 <style>
   .slot-link {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
+    gap: 0.4rem;
     color: inherit;
     text-decoration: none;
-    font-size: 0.875rem;
+    text-transform: uppercase;
+    font-family: var(--font-sans, 'Plus Jakarta Sans', sans-serif);
+    font-size: var(--fs-ui, 0.85rem);
     line-height: 1.2;
+    letter-spacing: 0.08em;
   }
 
   .slot-link__clip {
@@ -56,6 +85,7 @@ const { href, label, external = false, class: className = '' } = Astro.props;
     display: block;
     height: 1.2em;
     line-height: 1.2em;
+    white-space: nowrap;
   }
 
   .slot-link:hover .slot-link__track,
@@ -63,14 +93,75 @@ const { href, label, external = false, class: className = '' } = Astro.props;
     transform: translateY(-50%);
   }
 
-  .slot-link__arrow {
+  /* Flèche diagonale : bas-gauche -> haut-droite */
+  .arrow-clip--diag {
+    position: relative;
     display: inline-block;
-    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    width: 1.05em;
+    height: 1.05em;
+    overflow: hidden;
   }
 
-  .slot-link:hover .slot-link__arrow,
-  .slot-link:focus-visible .slot-link__arrow {
-    transform: translate(2px, -2px);
+  .arrow-track--diag {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .arrow-track--diag span {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .arrow-track--diag span:first-child {
+    transform: translate(0, 0);
+  }
+
+  .arrow-track--diag span:last-child {
+    transform: translate(-115%, 115%);
+  }
+
+  .slot-link:hover .arrow-track--diag span:first-child,
+  .slot-link:focus-visible .arrow-track--diag span:first-child {
+    transform: translate(115%, -115%);
+  }
+
+  .slot-link:hover .arrow-track--diag span:last-child,
+  .slot-link:focus-visible .arrow-track--diag span:last-child {
+    transform: translate(0, 0);
+  }
+
+  /* Flèche horizontale : gauche -> droite */
+  .arrow-clip--right {
+    position: relative;
+    display: inline-block;
+    width: 1.15em;
+    height: 1.1em;
+    overflow: hidden;
+  }
+
+  .arrow-track--right {
+    display: flex;
+    width: 200%;
+    height: 100%;
+    transform: translateX(0);
+    transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .arrow-track--right span {
+    display: grid;
+    place-items: center;
+    width: 50%;
+    height: 100%;
+  }
+
+  .slot-link:hover .arrow-track--right,
+  .slot-link:focus-visible .arrow-track--right {
+    transform: translateX(-50%);
   }
 
   .sr-only {
@@ -84,11 +175,14 @@ const { href, label, external = false, class: className = '' } = Astro.props;
 
   @media (prefers-reduced-motion: reduce) {
     .slot-link__track,
-    .slot-link__arrow {
+    .arrow-track--diag span,
+    .arrow-track--right {
       transition: none;
     }
     .slot-link:hover .slot-link__track,
-    .slot-link:focus-visible .slot-link__track {
+    .slot-link:focus-visible .slot-link__track,
+    .slot-link:hover .arrow-track--right,
+    .slot-link:focus-visible .arrow-track--right {
       transform: none;
     }
   }
