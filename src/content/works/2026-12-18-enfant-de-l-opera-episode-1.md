@@ -3,7 +3,6 @@ title: Enfant de l'Opéra, épisode 1
 date: 2026-02-11
 categories:
   - Chambre
-cover: /images/works/Capture d’écran 2026-12-18 à 22.25.55.png
 description: >-
   Enfant de l'Opéra est un ensemble de pièces à effectif instrumental variable
   qui visent à mettre en valeur la découverte de l'opéra.
