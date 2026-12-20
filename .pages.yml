@@ -96,6 +96,7 @@ content:
             - Album
             - EP
             - Single
+            - Live
       - name: releaseDate
         label: Date de sortie
         type: date
