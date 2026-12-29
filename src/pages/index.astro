@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
 import heroSolere from '../assets/hero-solere.webp';
 import bio1 from '../assets/bio/bio-1.webp';
 import bio2 from '../assets/bio/bio-2.webp';
@@ -23,21 +24,12 @@ const featuredReleases = allReleases
   .sort((a, b) => b.data.releaseDate.valueOf() - a.data.releaseDate.valueOf());
 
 const bioPhotos = [
-  { src: bio1, alt: 'Solere en live', side: 'left', speed: -120, width: '26vw', offsetTop: '0vh' },
-  { src: bio2, alt: 'Performance scénique', side: 'right', speed: -260, width: '32vw', offsetTop: '14vh' },
-  { src: bio3, alt: 'Studio et synthèse', side: 'left', speed: -180, width: '24vw', offsetTop: '22vh' },
-  { src: bio4, alt: 'Ensemble instrumental', side: 'right', speed: -320, width: '30vw', offsetTop: '18vh' },
-  { src: bio5, alt: 'Clavier et électronique', side: 'left', speed: -155, width: '27vw', offsetTop: '24vh' },
-  { src: bio6, alt: 'Live visuel', side: 'right', speed: -240, width: '23vw', offsetTop: '16vh' },
-];
-
-const marqueeItems = [
-  { type: 'text', value: 'SOLERE' },
-  { type: 'img', src: '/images/marquee-1.png', alt: '' },
-  { type: 'text', value: 'SOLERE' },
-  { type: 'img', src: '/images/marquee-2.png', alt: '' },
-  { type: 'text', value: 'SOLERE' },
-  { type: 'img', src: '/images/marquee-3.png', alt: '' },
+  { src: bio1, alt: 'Solere en live', side: 'left', speed: -85, width: '25vw', offsetTop: '0vh' },
+  { src: bio2, alt: 'Performance scénique', side: 'right', speed: -250, width: '31vw', offsetTop: '12vh' },
+  { src: bio3, alt: 'Studio et synthèse', side: 'left', speed: -150, width: '23vw', offsetTop: '24vh' },
+  { src: bio4, alt: 'Ensemble instrumental', side: 'right', speed: -310, width: '29vw', offsetTop: '16vh' },
+  { src: bio5, alt: 'Clavier et électronique', side: 'left', speed: -115, width: '26vw', offsetTop: '26vh' },
+  { src: bio6, alt: 'Live visuel', side: 'right', speed: -215, width: '22vw', offsetTop: '18vh' },
 ];
 
 const instagramUrl = 'https://instagram.com/soleremusic';
@@ -45,311 +37,166 @@ const emailAddress = 'contact.solere@gmail.com';
 const emailHref = `mailto:${emailAddress}`;
 ---
 
-<!doctype html>
-<html lang="en" data-theme="dark">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Solere — Official website</title>
-    <meta name="description" content="Music composer and live performer" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Condensed:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
-      rel="stylesheet"
-    />
-  </head>
-  <body id="top">
-    <!-- 1. Menu bar : Solere aligné à gauche, même style que les autres liens -->
-    <header class="topbar">
-      <SlotLink href="/" label="Solere" arrow="none" class="topbar__item topbar__brand" />
-      <nav class="topbar__nav" aria-label="Primary">
-        <SlotLink href="/about" label="Biography" arrow="none" class="topbar__item" />
-        <SlotLink href="/releases" label="Releases" arrow="none" class="topbar__item" />
-        <SlotLink href="/works" label="Works" arrow="none" class="topbar__item" />
-        <SlotLink href="/tour" label="Tour" arrow="none" class="topbar__item" />
-      </nav>
-      <span class="topbar__spacer" aria-hidden="true"></span>
-    </header>
+<Layout title="Solere - Composer and live performer" overlayHeader containerClass="">
+  <!-- 1. Hero -->
+  <section class="hero" aria-label="Hero">
+    <div class="hero__media">
+      <Image
+        src={heroSolere}
+        alt="Solere"
+        widths={[1280, 1920, 2560]}
+        sizes="100vw"
+        quality={100}
+        loading="eager"
+        decoding="sync"
+      />
+      <div class="hero__curtain" aria-hidden="true">
+        <span style="--i:0"></span>
+        <span style="--i:1"></span>
+        <span style="--i:2"></span>
+        <span style="--i:3"></span>
+      </div>
+    </div>
 
-    <!-- 2. Hero -->
-    <section class="hero" aria-label="Hero">
-      <div class="hero__media">
-        <Image
-          src={heroSolere}
-          alt="Solere"
-          widths={[1280, 1920, 2560]}
-          sizes="100vw"
-          quality={100}
-          loading="eager"
-          decoding="sync"
-        />
-        <div class="hero__curtain" aria-hidden="true">
-          <span style="--i:0"></span>
-          <span style="--i:1"></span>
-          <span style="--i:2"></span>
-          <span style="--i:3"></span>
-        </div>
+    <div class="hero__overlay">
+      <div class="hero__title-group">
+        <h1 class="hero__title">Solere</h1>
+        <p class="hero__subtitle">composer • live performer</p>
       </div>
 
-      <div class="hero__overlay">
-        <div class="hero__title-group">
-          <h1 class="hero__title">Solere</h1>
-          <p class="hero__subtitle">composer • live performer</p>
-        </div>
-
-        <div class="hero__socials link-stack">
-          <SlotLink href={instagramUrl} label="Instagram" external />
-          <SlotLink href={emailHref} label={emailAddress} external />
-        </div>
+      <div class="hero__socials link-stack">
+        <SlotLink href={instagramUrl} label="Instagram" external />
+        <SlotLink href={emailHref} label={emailAddress} external />
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- 3. About : texte fixe, détachement en toute fin, inversion difference réelle, parallaxe sur les photos -->
-    <section class="bio-band" aria-label="About" data-bio-band>
-      <div class="bio-band__sticky-track">
-        <div class="bio-band__box" data-bio-box>
-          <h2 class="section-heading bio-band__heading">About</h2>
-          <p class="bio-band__text">
-            Solere writes works bridging acoustic instruments, electroacoustic textures,
-            and live spatial electronics. His performances unfold as shifting architectures
-            of timbre, tension, and resonance.
-          </p>
-          <SlotLink href="/about" label="Read full biography" arrow="right" class="bio-band__cta" />
-        </div>
+  <!-- 2. About -->
+  <section class="bio-band" aria-label="About" data-bio-band>
+    <div class="bio-band__sticky-track">
+      <div class="bio-band__box" data-bio-box>
+        <h2 class="section-heading bio-band__heading">About</h2>
+        <p class="bio-band__text">
+          Solere writes works bridging acoustic instruments, electroacoustic textures,
+          and live spatial electronics. His performances unfold as shifting architectures
+          of timbre, tension, and resonance.
+        </p>
+        <SlotLink href="/about" label="Read full biography" arrow="right" class="bio-band__cta" />
       </div>
+    </div>
 
-      <div class="bio-band__photos" aria-hidden="true">
-        {bioPhotos.map((photo) => (
-          <figure
-            class:list={['bio-photo', `bio-photo--${photo.side}`]}
-            data-parallax
-            data-speed={photo.speed}
-            style={`width: ${photo.width}; margin-top: ${photo.offsetTop};`}
+    <div class="bio-band__photos" aria-hidden="true">
+      {bioPhotos.map((photo) => (
+        <figure
+          class:list={['bio-photo', `bio-photo--${photo.side}`]}
+          data-parallax
+          data-speed={photo.speed}
+          style={`width: ${photo.width}; margin-top: ${photo.offsetTop};`}
+        >
+          <Image
+            src={photo.src}
+            alt={photo.alt}
+            widths={[400, 720, 1080]}
+            sizes="(max-width: 900px) 44vw, 31vw"
+            loading="lazy"
+          />
+        </figure>
+      ))}
+    </div>
+  </section>
+
+  <!-- 3. Releases : révélation TCG aimantée, sans cadre, lien au centre, titre dessous -->
+  <section class="releases-bin-section" aria-label="Releases" data-releases-section>
+    <div class="container">
+      <h2 class="section-heading releases-bin__heading">Releases</h2>
+
+      <div class="releases-bin" data-releases-bin>
+        {featuredReleases.map((release, idx) => (
+          <article
+            class="vinyl-card"
+            data-vinyl-card
+            style={`--i: ${idx}; z-index: ${idx + 1};`}
           >
-            <Image
-              src={photo.src}
-              alt={photo.alt}
-              widths={[400, 720, 1080]}
-              sizes="(max-width: 900px) 44vw, 31vw"
-              loading="lazy"
-            />
-          </figure>
+            <div class="vinyl-card__frame">
+              {release.data.cover && (
+                <img
+                  src={mediaUrl(release.data.cover)}
+                  alt={release.data.title}
+                  loading="eager"
+                  decoding="async"
+                />
+              )}
+              <div class="vinyl-card__scrim" aria-hidden="true"></div>
+              <a
+                href={`/releases/${release.id}`}
+                class="vinyl-card__overlay-link"
+                aria-label={`Listen to ${release.data.title}`}
+              ></a>
+              <SlotLink
+                href={`/releases/${release.id}`}
+                label="Listen"
+                arrow="right"
+                class="vinyl-card__listen"
+              />
+            </div>
+
+            <div class="vinyl-card__meta">
+              <a href={`/releases/${release.id}`} class="vinyl-card__title">
+                {release.data.title}
+              </a>
+            </div>
+          </article>
         ))}
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- 4. Releases : figé au centre, pas de résidu du titre précédent, lien Listen toujours accessible -->
-    <section class="releases-stack" aria-label="Releases" data-releases-band>
-      <div class="releases-stack__sticky">
-        <div class="container">
-          <h2 class="section-heading">Releases</h2>
-        </div>
+  <!-- 4. Selected works -->
+  <section class="works-showcase" aria-label="Selected works">
+    <div class="container">
+      <h2 class="section-heading">Selected works</h2>
 
-        <div class="releases-deck">
-          {featuredReleases.map((release, idx) => (
-            <article
-              class:list={['release-slide', idx === 0 && 'is-active']}
-              data-release-slide={idx}
-              style={`--slide-index: ${idx};`}
+      <div class="works-grid">
+        <div class="works-preview" aria-live="polite">
+          {featuredWorks.map((work, i) => (
+            <div
+              class:list={['works-preview__panel', i === 0 && 'is-active']}
+              data-work-panel={i}
             >
-              <div class="stack-card">
-                <div class="stack-card__frame">
-                  {release.data.cover && (
-                    <img src={mediaUrl(release.data.cover)} alt={release.data.title} loading="lazy" />
-                  )}
-                  <a href={`/releases/${release.id}`} class="stack-card__overlay-link" aria-label={`Listen to ${release.data.title}`}></a>
-                  <SlotLink
-                    href={`/releases/${release.id}`}
-                    label="Listen"
-                    arrow="right"
-                    class="stack-card__listen"
-                  />
-                </div>
-                <div class="stack-card__meta">
-                  <h3 class="release-title">{release.data.title}</h3>
-                </div>
+              <div class="works-preview__image">
+                {work.data.cover && (
+                  <img src={mediaUrl(work.data.cover)} alt={work.data.title} loading="lazy" />
+                )}
               </div>
-            </article>
+              <p class="works-preview__desc">{work.data.description ?? work.data.instrumentation}</p>
+            </div>
           ))}
         </div>
-      </div>
-    </section>
 
-    <!-- 5. Selected works : sans séparateurs ni décalage d'animation -->
-    <section class="works-showcase" aria-label="Selected works">
-      <div class="container">
-        <h2 class="section-heading">Selected works</h2>
-
-        <div class="works-grid">
-          <div class="works-preview" aria-live="polite">
-            {featuredWorks.map((work, i) => (
-              <div
-                class:list={['works-preview__panel', i === 0 && 'is-active']}
-                data-work-panel={i}
+        <ul class="works-selector">
+          {featuredWorks.map((work, i) => (
+            <li>
+              <a
+                href={`/works/${work.id}`}
+                class:list={['works-selector__item', i === 0 && 'is-active']}
+                data-work-index={i}
               >
-                <div class="works-preview__image">
-                  {work.data.cover && (
-                    <img src={mediaUrl(work.data.cover)} alt={work.data.title} loading="lazy" />
-                  )}
-                </div>
-                <p class="works-preview__desc">{work.data.description ?? work.data.instrumentation}</p>
-              </div>
-            ))}
-          </div>
-
-          <ul class="works-selector">
-            {featuredWorks.map((work, i) => (
-              <li>
-                <a
-                  href={`/works/${work.id}`}
-                  class:list={['works-selector__item', i === 0 && 'is-active']}
-                  data-work-index={i}
-                >
-                  <span class="works-selector__title">{work.data.title}</span>
-                  <span class="works-selector__arrow" aria-hidden="true">→</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div class="works-footer-link">
-          <SlotLink href="/works" label="All works" arrow="right" />
-        </div>
-      </div>
-    </section>
-
-    <!-- 6. Footer + marquee sans flash -->
-    <footer class="site-footer">
-      <div class="container site-footer__top">
-        <SlotLink href="#top" label="Back to top" arrow="up" class="back-to-top" />
-        <div class="site-footer__links link-stack">
-          <SlotLink href={instagramUrl} label="Instagram" external />
-          <SlotLink href={emailHref} label={emailAddress} external />
-        </div>
+                <span class="works-selector__title">{work.data.title}</span>
+                <span class="works-selector__arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
 
-      <div class="marquee" aria-hidden="true">
-        <div class="marquee__track">
-          <div class="marquee__group">
-            {marqueeItems.map((item) =>
-              item.type === 'text' ? (
-                <span class="marquee__word">{item.value}</span>
-              ) : (
-                <img class="marquee__img" src={item.src} alt={item.alt} loading="eager" />
-              )
-            )}
-          </div>
-          <div class="marquee__group" aria-hidden="true">
-            {marqueeItems.map((item) =>
-              item.type === 'text' ? (
-                <span class="marquee__word">{item.value}</span>
-              ) : (
-                <img class="marquee__img" src={item.src} alt={item.alt} loading="eager" />
-              )
-            )}
-          </div>
-        </div>
+      <div class="works-footer-link">
+        <SlotLink href="/works" label="All works" arrow="right" />
       </div>
-    </footer>
-  </body>
-</html>
+    </div>
+  </section>
+</Layout>
 
 <style>
-  :root {
-    --bg-primary: #0C0C0D;
-    --bg-secondary: #1C1C21;
-    --border: #2A2A36;
-    --text-primary: #F4EFEA;
-    --text-secondary: #A19F9C;
-    --accent: #E22F0D;
-    --accent-text: #FF5738;
-
-    --font-display: 'Libre Caslon Condensed', Georgia, serif;
-    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-
-    --fs-hero: clamp(6.5rem, 20vw, 17.5rem);
-    --fs-section: clamp(3rem, 6.8vw, 5.8rem);
-    --fs-work: clamp(2.1rem, 3.8vw, 3.2rem);
-    --fs-body: clamp(1.12rem, 1.55vw, 1.35rem);
-    --fs-ui: 0.85rem;
-  }
-
-  * {
-    box-sizing: border-box;
-  }
-
-  html {
-    background: var(--bg-primary);
-    color: var(--text-primary);
-    font-family: var(--font-sans);
-    color-scheme: dark;
-  }
-
-  body {
-    margin: 0;
-    background: var(--bg-primary);
-    color: var(--text-primary);
-    overflow-x: clip;
-  }
-
-  img {
-    display: block;
-    max-width: 100%;
-  }
-
-  .container {
-    width: min(1240px, 92vw);
-    margin-inline: auto;
-  }
-
-  .link-stack {
-    display: flex;
-    flex-direction: column;
-    gap: 1.05rem;
-  }
-
-  .section-heading {
-    margin: 0 0 2.5rem;
-    font-family: var(--font-display);
-    font-style: normal;
-    font-weight: 400;
-    font-size: var(--fs-section);
-    line-height: 0.96;
-    letter-spacing: -0.02em;
-    color: var(--text-primary);
-  }
-
-  /* Menu bar */
-  .topbar {
-    position: absolute;
-    inset: 0 0 auto 0;
-    z-index: 20;
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-    padding: 1.5rem 2.25rem;
-    color: var(--text-primary);
-  }
-
-  .topbar__brand {
-    justify-self: start;
-  }
-
-  .topbar__nav {
-    justify-self: center;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 2.25rem;
-  }
-
-  .topbar__item {
-    font-size: var(--fs-ui);
-    letter-spacing: 0.1em;
-  }
-
   /* Hero */
   .hero {
     position: relative;
@@ -411,7 +258,7 @@ const emailHref = `mailto:${emailAddress}`;
     font-weight: 400;
     font-size: var(--fs-hero);
     line-height: 0.84;
-    letter-spacing: -0.035em;
+    letter-spacing: -0.025em;
     transform: scaleX(0.92);
     transform-origin: right center;
   }
@@ -429,7 +276,7 @@ const emailHref = `mailto:${emailAddress}`;
     align-items: flex-start;
   }
 
-  /* About : sans isolation sur le parent, texte fixe, détachement en fin de section */
+  /* About */
   .bio-band {
     position: relative;
     min-height: 360vh;
@@ -454,8 +301,6 @@ const emailHref = `mailto:${emailAddress}`;
     pointer-events: auto;
     mix-blend-mode: difference;
     color: #ffffff;
-    opacity: var(--bio-opacity, 1);
-    transition: opacity 0.25s ease;
   }
 
   .bio-band__heading {
@@ -481,7 +326,7 @@ const emailHref = `mailto:${emailAddress}`;
     margin-top: -85vh;
     display: flex;
     flex-direction: column;
-    gap: 8vh;
+    gap: 9vh;
     width: min(1240px, 94vw);
     margin-inline: auto;
   }
@@ -505,111 +350,111 @@ const emailHref = `mailto:${emailAddress}`;
     align-self: flex-end;
   }
 
-  /* Releases */
-  .releases-stack {
-    position: relative;
-    height: calc(100svh + 320vh);
-    padding-top: 2rem;
+  /* Releases : superposition sans cadre, lien au centre, titre dessous */
+  .releases-bin-section {
+    padding-block: 8rem 5rem;
   }
 
-  .releases-stack__sticky {
+  .releases-bin__heading {
     position: sticky;
-    top: 0;
-    height: 100svh;
+    top: 4.5rem;
+    z-index: 30;
+    margin-bottom: 3rem;
+  }
+
+  .releases-bin {
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    overflow: hidden;
-    background: var(--bg-primary);
-  }
-
-  .releases-stack__sticky .section-heading {
-    margin-bottom: 1.5rem;
-  }
-
-  .releases-deck {
-    display: grid;
-    position: relative;
-    width: min(640px, 84vw);
+    gap: 34vh;
+    width: min(640px, 100%);
     margin-inline: auto;
   }
 
-  .release-slide {
-    grid-area: 1 / 1;
-    opacity: 0;
-    visibility: hidden;
-    transform: translate3d(0, 100%, 0);
-    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, visibility 0s linear 0.55s;
-    pointer-events: none;
-    z-index: calc(10 + var(--slide-index));
-    background: var(--bg-primary);
+  .vinyl-card {
+    position: sticky;
+    top: calc(13.5rem + var(--i) * 16px);
+    transform: translate3d(0, var(--tcg-y, 0px), 0);
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .release-slide.is-active {
-    opacity: 1;
-    visibility: visible;
-    transform: translate3d(0, 0%, 0);
-    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, visibility 0s linear 0s;
-    pointer-events: auto;
-  }
-
-  .stack-card__frame {
+  .vinyl-card__frame {
     position: relative;
     aspect-ratio: 1 / 1;
     overflow: hidden;
-    background: var(--bg-secondary);
+    background: var(--bg-primary);
   }
 
-  .stack-card__frame img {
+  .vinyl-card__frame img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .stack-card__overlay-link {
+  .vinyl-card__scrim {
     position: absolute;
     inset: 0;
     z-index: 1;
+    background: rgba(12, 12, 13, 0.42);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
   }
 
-  .stack-card__listen {
+  .vinyl-card__overlay-link {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+  }
+
+  :global(.vinyl-card__listen),
+  :global(.vinyl-card__listen :is(a, button)) {
     position: absolute;
     left: 50%;
     top: 50%;
-    z-index: 2;
+    z-index: 3;
     transform: translate(-50%, -35%);
-    padding: 0.7rem 1.35rem;
-    background: rgba(12, 12, 13, 0.82);
-    border: 1px solid rgba(244, 239, 234, 0.25);
-    font-size: clamp(1rem, 1.8vw, 1.35rem);
-    letter-spacing: 0.14em;
-    color: var(--text-primary);
     opacity: 0;
-    transition: opacity 0.28s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .stack-card__frame:hover img {
-    transform: scale(1.03);
-    filter: brightness(0.6);
-  }
-
-  .stack-card__frame:hover .stack-card__listen,
-  .stack-card__frame:focus-within .stack-card__listen {
+  .vinyl-card__frame:hover :global(.vinyl-card__listen),
+  .vinyl-card__frame:focus-within :global(.vinyl-card__listen),
+  .vinyl-card__frame:hover :global(.vinyl-card__listen :is(a, button)),
+  .vinyl-card__frame:focus-within :global(.vinyl-card__listen :is(a, button)) {
     opacity: 1;
     transform: translate(-50%, -50%);
+    pointer-events: auto;
   }
 
-  .stack-card__meta {
-    padding: 1.35rem 0 2.25rem;
+  .vinyl-card__frame:hover img {
+    transform: scale(1.03);
   }
 
-  .release-title {
+  .vinyl-card__frame:hover .vinyl-card__scrim {
+    opacity: 1;
+  }
+
+  .vinyl-card__meta {
+    padding: 0.95rem 0 0.5rem;
+    background: var(--bg-primary);
+  }
+
+  .vinyl-card__title {
+    display: inline-block;
     margin: 0;
     font-family: var(--font-sans);
     font-size: var(--fs-body);
     font-weight: 500;
     color: var(--text-primary);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .vinyl-card__title:hover {
+    color: var(--text-secondary);
   }
 
   /* Selected works */
@@ -708,90 +553,12 @@ const emailHref = `mailto:${emailAddress}`;
     margin-top: 3.5rem;
   }
 
-  /* Footer + marquee */
-  .site-footer {
-    margin-top: 11rem;
-    background: var(--bg-secondary);
-    padding-top: 6.5rem;
-    padding-bottom: 3rem;
-    overflow: hidden;
-  }
-
-  .site-footer__top {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 2.5rem;
-    margin-bottom: 6.5rem;
-  }
-
-  .back-to-top {
-    color: var(--text-primary);
-  }
-
-  .site-footer__links {
-    align-items: flex-end;
-  }
-
-  .marquee {
-    width: 100%;
-    overflow: hidden;
-    padding-block: 1rem 0.5rem;
-  }
-
-  .marquee__track {
-    display: flex;
-    width: max-content;
-    backface-visibility: hidden;
-    animation: marquee-scroll 30s linear infinite;
-  }
-
-  .marquee__group {
-    display: flex;
-    align-items: center;
-    gap: 4rem;
-    padding-right: 4rem;
-    flex-shrink: 0;
-  }
-
-  .marquee__word {
-    font-family: var(--font-sans);
-    font-weight: 600;
-    font-size: clamp(3.5rem, 10vw, 8rem);
-    line-height: 1.05;
-    letter-spacing: -0.04em;
-    text-transform: uppercase;
-    color: var(--text-primary);
-    white-space: nowrap;
-  }
-
-  .marquee__img {
-    height: clamp(3rem, 7.5vw, 6rem);
-    width: auto;
-    object-fit: contain;
-    flex-shrink: 0;
-  }
-
-  @keyframes marquee-scroll {
-    0% {
-      transform: translate3d(0, 0, 0);
-    }
-    100% {
-      transform: translate3d(-50%, 0, 0);
-    }
-  }
-
   @media (max-width: 900px) {
-    .topbar {
-      grid-template-columns: auto 1fr;
-      gap: 1rem;
+    .releases-bin {
+      gap: 26vh;
     }
-    .topbar__spacer {
-      display: none;
-    }
-    .topbar__nav {
-      justify-self: end;
-      gap: 1.15rem;
+    .vinyl-card {
+      top: calc(11.5rem + var(--i) * 12px);
     }
     .works-grid {
       grid-template-columns: 1fr;
@@ -802,22 +569,16 @@ const emailHref = `mailto:${emailAddress}`;
     .bio-band__photos {
       margin-top: -52vh;
     }
-    .site-footer__top {
-      flex-direction: column;
-      align-items: flex-start;
-    }
-    .site-footer__links {
-      align-items: flex-start;
-    }
-    .stack-card__listen {
+    :global(.vinyl-card__listen),
+    :global(.vinyl-card__listen :is(a, button)) {
       opacity: 1;
       transform: translate(-50%, -50%);
+      pointer-events: auto;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .hero__curtain span,
-    .marquee__track {
+    .hero__curtain span {
       animation: none;
     }
     .hero__curtain {
@@ -826,85 +587,138 @@ const emailHref = `mailto:${emailAddress}`;
     .bio-photo {
       transform: none !important;
     }
+    .vinyl-card {
+      position: static;
+      transform: none !important;
+      transition: none;
+    }
   }
 </style>
 
 <script>
+  import type Lenis from 'lenis';
+
+  declare global {
+    interface Window {
+      __solereLenis?: Lenis;
+    }
+  }
+
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // 1. Parallaxe bio
   const bioBand = document.querySelector<HTMLElement>('[data-bio-band]');
-  const bioBox = document.querySelector<HTMLElement>('[data-bio-box]');
   const parallaxItems = Array.from(document.querySelectorAll<HTMLElement>('[data-parallax]'));
+  const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 
-  const releasesBand = document.querySelector<HTMLElement>('[data-releases-band]');
-  const releaseSlides = Array.from(document.querySelectorAll<HTMLElement>('[data-release-slide]'));
-
-  const items = Array.from(document.querySelectorAll<HTMLElement>('[data-work-index]'));
-  const panels = Array.from(document.querySelectorAll<HTMLElement>('[data-work-panel]'));
-
-  // Lissage léger de la position de scroll (ease-out naturel)
-  let currentScroll = window.scrollY;
-  let rafId = 0;
-
-  const tick = () => {
-    const targetScroll = window.scrollY;
-    currentScroll += (targetScroll - currentScroll) * 0.12;
+  const updateParallax = () => {
+    if (prefersReduced || !bioBand || parallaxItems.length === 0) return;
     const vh = window.innerHeight;
-
-    if (bioBand && bioBox) {
-      const bandRect = bioBand.getBoundingClientRect();
-      // Le texte reste fixe et ne se détache qu'à la toute fin de la section
-      const endFadeStart = -bandRect.height + vh * 1.15;
-      const endFadeEnd = -bandRect.height + vh * 0.72;
-      const fadeProgress =
-        bandRect.top < endFadeStart
-          ? Math.max(0, Math.min(1, (bandRect.top - endFadeEnd) / (endFadeStart - endFadeEnd)))
-          : 1;
-      bioBox.style.setProperty('--bio-opacity', fadeProgress.toFixed(3));
-    }
+    const bandRect = bioBand.getBoundingClientRect();
+    const bandProgress = clamp01((vh - bandRect.top) / (vh + bandRect.height));
 
     for (const el of parallaxItems) {
-      const rect = el.getBoundingClientRect();
-      const progress = (vh - rect.top) / (vh + rect.height);
-      const speed = Number(el.dataset.speed ?? -180);
-      const offset = (progress - 0.5) * speed;
+      const speed = Number(el.dataset.speed ?? -160);
+      const offset = (bandProgress - 0.5) * speed;
       el.style.setProperty('--parallax-y', `${offset.toFixed(1)}px`);
-    }
-
-    if (releasesBand && releaseSlides.length > 0) {
-      const rect = releasesBand.getBoundingClientRect();
-      const scrollable = Math.max(1, rect.height - vh);
-      const progress = Math.min(1, Math.max(0, -rect.top / scrollable));
-      const activeIndex = Math.min(
-        releaseSlides.length - 1,
-        Math.floor(progress * releaseSlides.length)
-      );
-
-      releaseSlides.forEach((slide, idx) => {
-        slide.classList.toggle('is-active', idx === activeIndex);
-      });
-    }
-
-    if (!prefersReduced) {
-      rafId = requestAnimationFrame(tick);
     }
   };
 
+  updateParallax();
+
+  // 2. Révélation TCG aimantée
+  const releasesSection = document.querySelector<HTMLElement>('[data-releases-section]');
+  const vinylCards = Array.from(document.querySelectorAll<HTMLElement>('[data-vinyl-card]'));
+
+  const updateTcgReveal = () => {
+    if (prefersReduced || vinylCards.length === 0) return;
+    const vh = window.innerHeight;
+
+    vinylCards.forEach((card, idx) => {
+      if (idx === 0) {
+        card.style.setProperty('--tcg-y', '0px');
+        return;
+      }
+      const rect = card.getBoundingClientRect();
+      const enterProgress = clamp01((vh - rect.top) / (vh * 0.45));
+      const eased = 1 - Math.pow(1 - enterProgress, 3);
+      const offset = (1 - eased) * 44;
+      card.style.setProperty('--tcg-y', `${offset.toFixed(1)}px`);
+    });
+  };
+
+  updateTcgReveal();
+
+  let snapTimer: number | undefined;
+  let isSnapping = false;
+
+  const easeInOutCubic = (t: number) =>
+    t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+  const scheduleTcgSnap = () => {
+    if (prefersReduced || !window.__solereLenis || !releasesSection || vinylCards.length <= 1) {
+      return;
+    }
+
+    window.clearTimeout(snapTimer);
+    snapTimer = window.setTimeout(() => {
+      if (isSnapping || !releasesSection || !window.__solereLenis) return;
+
+      const vh = window.innerHeight;
+      const sectionRect = releasesSection.getBoundingClientRect();
+      if (sectionRect.top > vh * 0.35 || sectionRect.bottom < vh * 0.65) return;
+
+      const currentY = window.scrollY;
+      const stickyTop = vh > 900 ? 216 : 184;
+      let nearestY = currentY;
+      let minDist = Infinity;
+
+      vinylCards.forEach((card, idx) => {
+        const cardTop = card.getBoundingClientRect().top + currentY;
+        const targetY = cardTop - (stickyTop + idx * 16);
+        const dist = Math.abs(currentY - targetY);
+        if (dist < minDist) {
+          minDist = dist;
+          nearestY = targetY;
+        }
+      });
+
+      if (minDist > 16 && minDist < vh * 0.38) {
+        isSnapping = true;
+        window.__solereLenis.scrollTo(nearestY, {
+          duration: 0.65,
+          easing: easeInOutCubic,
+          onComplete: () => {
+            isSnapping = false;
+          },
+        });
+      }
+    }, 220);
+  };
+
   if (!prefersReduced) {
-    rafId = requestAnimationFrame(tick);
+    const onScroll = () => {
+      updateParallax();
+      updateTcgReveal();
+      scheduleTcgSnap();
+    };
+
+    if (window.__solereLenis) {
+      window.__solereLenis.on('scroll', onScroll);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('wheel', () => {
+      isSnapping = false;
+    }, { passive: true });
+    window.addEventListener('resize', () => {
+      updateParallax();
+      updateTcgReveal();
+    }, { passive: true });
   }
 
-  // Smooth scroll léger sur les ancres (#top)
-  document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((anchor) => {
-    anchor.addEventListener('click', (e) => {
-      const id = anchor.getAttribute('href');
-      if (!id || id === '#') return;
-      const target = document.querySelector(id);
-      if (!target) return;
-      e.preventDefault();
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-  });
+  // 3. Sélecteur Selected works
+  const items = Array.from(document.querySelectorAll<HTMLElement>('[data-work-index]'));
+  const panels = Array.from(document.querySelectorAll<HTMLElement>('[data-work-panel]'));
 
   const setActiveWork = (index: number) => {
     items.forEach((el, i) => el.classList.toggle('is-active', i === index));
