@@ -32,7 +32,7 @@ const bioPhotos = [
   { src: bio6, alt: 'Live visuel', side: 'right', speed: -215, width: '22vw', offsetTop: '18vh' },
 ];
 
-const instagramUrl = 'https://instagram.com/soleremusic';
+const instagramUrl = 'https://instagram.com/solere.music';
 const emailAddress = 'contact.solere@gmail.com';
 const emailHref = `mailto:${emailAddress}`;
 ---
@@ -261,6 +261,7 @@ const emailHref = `mailto:${emailAddress}`;
     letter-spacing: -0.025em;
     transform: scaleX(0.92);
     transform-origin: right center;
+    color: #F4EFEA;
   }
 
   .hero__subtitle {
@@ -269,14 +270,19 @@ const emailHref = `mailto:${emailAddress}`;
     font-size: var(--fs-ui);
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--text-primary);
+    color: #F4EFEA;
   }
 
   .hero__socials {
     align-items: flex-start;
+    color: #F4EFEA;
   }
 
-  /* About */
+  .hero__socials :is(a, button) {
+    color: #F4EFEA;
+  }
+
+  /* About : blanc en dark mode, noir en light mode */
   .bio-band {
     position: relative;
     min-height: 360vh;
@@ -299,13 +305,12 @@ const emailHref = `mailto:${emailAddress}`;
     max-width: 38rem;
     text-align: center;
     pointer-events: auto;
-    mix-blend-mode: difference;
-    color: #ffffff;
+    color: var(--text-primary);
   }
 
   .bio-band__heading {
     margin: 0 0 2.25rem;
-    color: #ffffff;
+    color: var(--text-primary);
   }
 
   .bio-band__text {
@@ -313,11 +318,11 @@ const emailHref = `mailto:${emailAddress}`;
     font-family: var(--font-sans);
     font-size: var(--fs-body);
     line-height: 1.65;
-    color: #ffffff;
+    color: var(--text-primary);
   }
 
   .bio-band__cta {
-    color: #ffffff;
+    color: var(--text-primary);
   }
 
   .bio-band__photos {
@@ -350,7 +355,7 @@ const emailHref = `mailto:${emailAddress}`;
     align-self: flex-end;
   }
 
-  /* Releases : superposition sans cadre, lien au centre, titre dessous */
+  /* Releases : superposition sans cadre, lien au centre (toujours blanc), titre dessous */
   .releases-bin-section {
     padding-block: 8rem 5rem;
   }
@@ -414,6 +419,7 @@ const emailHref = `mailto:${emailAddress}`;
     left: 50%;
     top: 50%;
     z-index: 3;
+    color: #F4EFEA !important;
     transform: translate(-50%, -35%);
     opacity: 0;
     pointer-events: none;

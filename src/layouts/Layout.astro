@@ -18,7 +18,7 @@ interface Props {
 
 const {
   title,
-  description = 'Music composer and live performer',
+  description = 'Solere writes works bridging acoustic instruments, electroacoustic textures, and live spatial electronics. His performances unfold as shifting architectures of timbre, tension, and resonance.',
   overlayHeader = false,
   showMarquee = true,
   containerClass = 'container',
@@ -42,7 +42,7 @@ const marqueeItems: MarqueeItem[] = [
   { type: 'img', src: '/images/marquee-3.png', alt: '' },
 ];
 
-const instagramUrl = 'https://instagram.com/soleremusic';
+const instagramUrl = 'https://instagram.com/solere.music';
 const emailAddress = 'contact.solere@gmail.com';
 const emailHref = `mailto:${emailAddress}`;
 ---
@@ -54,6 +54,32 @@ const emailHref = `mailto:${emailAddress}`;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0C0C0D" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#F4EFEA" />
+
+    <!-- Icône d'onglet personnalisée (fichiers dans public/) -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <script is:inline>
+      (() => {
+        const mq = window.matchMedia('(prefers-color-scheme: light)');
+        const apply = () => {
+          const theme = mq.matches ? 'light' : 'dark';
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme;
+        };
+        apply();
+        if (mq.addEventListener) {
+          mq.addEventListener('change', apply);
+        } else {
+          mq.addListener(apply);
+        }
+      })();
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -155,7 +181,7 @@ const emailHref = `mailto:${emailAddress}`;
         }
 
         const lenis = new Lenis({
-          lerp: 0.075, // plus petit = plus d'inertie (ex. 0.05 très flottant, 0.12 plus nerveux)
+          lerp: 0.075,
           wheelMultiplier: 0.9,
           touchMultiplier: 1.15,
           smoothWheel: true,
@@ -236,6 +262,18 @@ const emailHref = `mailto:${emailAddress}`;
     --fs-ui: 0.85rem;
   }
 
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg-primary: #F4EFEA;
+      --bg-secondary: #EAE2DA;
+      --border: #DCD2C8;
+      --text-primary: #0C0C0D;
+      --text-secondary: #59595E;
+      --accent: #E22F0D;
+      --accent-text: #B82104;
+    }
+  }
+
   *,
   *::before,
   *::after {
@@ -246,7 +284,7 @@ const emailHref = `mailto:${emailAddress}`;
     background: var(--bg-primary);
     color: var(--text-primary);
     font-family: var(--font-sans);
-    color-scheme: dark;
+    color-scheme: dark light;
     scrollbar-gutter: stable;
   }
 
@@ -302,6 +340,11 @@ const emailHref = `mailto:${emailAddress}`;
   .topbar--overlay {
     position: absolute;
     inset: 0 0 auto 0;
+    color: #F4EFEA;
+  }
+
+  .topbar--overlay :is(a, button) {
+    color: #F4EFEA;
   }
 
   .topbar__brand {
@@ -324,7 +367,8 @@ const emailHref = `mailto:${emailAddress}`;
   }
 
   .topbar__item.is-active {
-    font-weight: 400 Italic;
+    font-weight: 400;
+    font-style: italic;
   }
 
   .topbar__burger {
@@ -334,7 +378,7 @@ const emailHref = `mailto:${emailAddress}`;
     padding: 0;
     border: 0;
     background: transparent;
-    color: var(--text-primary);
+    color: inherit;
     cursor: pointer;
     align-items: center;
     justify-content: center;
@@ -478,7 +522,7 @@ const emailHref = `mailto:${emailAddress}`;
       align-items: flex-start;
       gap: 0.75rem;
       padding: 1rem 1.25rem;
-      background: rgba(12, 12, 13, 0.96);
+      background: color-mix(in srgb, var(--bg-primary) 96%, transparent);
       border: 1px solid var(--border);
     }
 
