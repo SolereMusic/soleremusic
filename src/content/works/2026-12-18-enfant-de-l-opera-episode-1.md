@@ -12,7 +12,7 @@ premiereVenue: Amphithéâtre Mozart - CRR du Grand Avignon
 instrumentation: Quatuor à cordes
 performers: Quatuor Girard
 commission: Concours de composition Rosa Musica - CRR Grand Avignon, édition 2026
-scoreUrl: https://media.soleremusic.com/Scores/Enfant%20de%20l'Ope%CC%81ra%20-%20E%CC%81pisode%201.pdf
+scoreUrl: scores/Enfant de l'Opéra - Épisode 1.pdf
 audioUrl: https://media.soleremusic.com/Audios/Enfant%20de%20l'Ope%CC%81ra%2C%20ep.%201.mp3
 featured: true
 ---
