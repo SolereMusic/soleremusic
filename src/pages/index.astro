@@ -24,12 +24,12 @@ const featuredReleases = allReleases
   .sort((a, b) => b.data.releaseDate.valueOf() - a.data.releaseDate.valueOf());
 
 const bioPhotos = [
-  { src: bio1, alt: 'Solere en live', side: 'left', speed: -85, width: '25vw', offsetTop: '0vh' },
-  { src: bio2, alt: 'Performance scénique', side: 'right', speed: -250, width: '31vw', offsetTop: '12vh' },
-  { src: bio3, alt: 'Studio et synthèse', side: 'left', speed: -150, width: '23vw', offsetTop: '24vh' },
-  { src: bio4, alt: 'Ensemble instrumental', side: 'right', speed: -310, width: '29vw', offsetTop: '16vh' },
-  { src: bio5, alt: 'Clavier et électronique', side: 'left', speed: -115, width: '26vw', offsetTop: '26vh' },
-  { src: bio6, alt: 'Live visuel', side: 'right', speed: -215, width: '22vw', offsetTop: '18vh' },
+  { src: bio1, alt: 'Festival Résonance 2025', side: 'left', speed: -85, width: '19vw', offsetTop: '0vh' },
+  { src: bio2, alt: 'Festival Résonance 2025', side: 'right', speed: -250, width: '24vw', offsetTop: '14vh' },
+  { src: bio3, alt: 'Zénith de Montpellier, Fckg Halloween 2023', side: 'left', speed: -150, width: '18vw', offsetTop: '26vh' },
+  { src: bio4, alt: 'Création Aïda déchaînée, à lAutre Scène', side: 'right', speed: -310, width: '22vw', offsetTop: '18vh' },
+  { src: bio5, alt: 'Festival Résonance 2026', side: 'left', speed: -115, width: '20vw', offsetTop: '28vh' },
+  { src: bio6, alt: 'Live Antirouille Montpellier', side: 'right', speed: -215, width: '17vw', offsetTop: '20vh' },
 ];
 
 const instagramUrl = 'https://instagram.com/solere.music';
@@ -292,13 +292,18 @@ const emailHref = `mailto:${emailAddress}`;
     position: relative;
     min-height: 360vh;
     padding-block: 10vh 28vh;
+    background-color: var(--bg-primary);
+    /* Couleur compensée : |Fond (#F4EFEA) - Texte (#0C0C0D)| = #E8E3DD */
+    /* Modifiez cette valeur si vos couleurs globales sont différentes */
+    --text-bio-blend: #E8E3DD;
   }
 
   .bio-band__sticky-track {
     position: sticky;
     top: 0;
     height: 100svh;
-    z-index: 10;
+    z-index: 3;
+    mix-blend-mode: difference;
     pointer-events: none;
     display: flex;
     align-items: center;
@@ -310,12 +315,12 @@ const emailHref = `mailto:${emailAddress}`;
     max-width: 38rem;
     text-align: center;
     pointer-events: auto;
-    color: var(--text-primary);
+    color: var(--text-bio-blend);
   }
 
   .bio-band__heading {
     margin: 0 0 2.25rem;
-    color: var(--text-primary);
+    color: var(--text-bio-blend);
   }
 
   .bio-band__text {
@@ -323,11 +328,12 @@ const emailHref = `mailto:${emailAddress}`;
     font-family: var(--font-sans);
     font-size: var(--fs-body);
     line-height: 1.65;
-    color: var(--text-primary);
+    color: var(--text-bio-blend);
   }
 
-  .bio-band__cta {
-    color: var(--text-primary);
+  .bio-band__cta,
+  :global(.bio-band__cta :is(a, button)) {
+    color: var(--text-bio-blend) !important;
   }
 
   .bio-band__photos {
@@ -336,8 +342,10 @@ const emailHref = `mailto:${emailAddress}`;
     margin-top: -85vh;
     display: flex;
     flex-direction: column;
-    gap: 9vh;
-    width: min(1240px, 94vw);
+    /* Espacement vertical augmenté (14vh au lieu de 9vh) */
+    gap: 14vh;
+    /* Conteneur légèrement plus large pour pousser les images vers les bords */
+    width: min(1360px, 95vw);
     margin-inline: auto;
   }
 
@@ -575,16 +583,11 @@ const emailHref = `mailto:${emailAddress}`;
       grid-template-columns: 1fr;
     }
     .bio-photo {
-      width: 44vw !important;
+      width: 38vw !important; /* Réduit de 44vw à 38vw sur mobile */
     }
     .bio-band__photos {
       margin-top: -52vh;
-    }
-    :global(.vinyl-card__listen),
-    :global(.vinyl-card__listen :is(a, button)) {
-      opacity: 1;
-      transform: translate(-50%, -50%);
-      pointer-events: auto;
+      gap: 11vh; /* Plus d'air sur mobile aussi */
     }
   }
 
