@@ -56,7 +56,7 @@ const emailHref = `mailto:${emailAddress}`;
 <html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="color-scheme" content="dark light" />
@@ -216,6 +216,7 @@ const emailHref = `mailto:${emailAddress}`;
         window.__solereLenisRaf = requestAnimationFrame(raf);
       }
 
+      const header = document.querySelector<HTMLElement>('.topbar');
       const burger = document.querySelector<HTMLButtonElement>('.topbar__burger');
       const nav = document.getElementById('primary-nav');
 
@@ -223,6 +224,16 @@ const emailHref = `mailto:${emailAddress}`;
         const setOpen = (open: boolean) => {
           burger.setAttribute('aria-expanded', String(open));
           nav.classList.toggle('is-open', open);
+          header?.classList.toggle('is-menu-open', open);
+          document.body.style.overflow = open ? 'hidden' : '';
+
+          if (window.__solereLenis) {
+            if (open) {
+              window.__solereLenis.stop();
+            } else {
+              window.__solereLenis.start();
+            }
+          }
         };
 
         burger.addEventListener('click', () => {
@@ -390,10 +401,18 @@ const emailHref = `mailto:${emailAddress}`;
     font-style: italic;
   }
 
+  .topbar__burger,
+  .topbar__nav a,
+  .topbar__nav button {
+    -webkit-tap-highlight-color: transparent;
+  }
+
   .topbar__burger {
+    position: relative;
+    z-index: 31;
     display: none;
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     padding: 0;
     border: 0;
     background: transparent;
@@ -401,6 +420,16 @@ const emailHref = `mailto:${emailAddress}`;
     cursor: pointer;
     align-items: center;
     justify-content: center;
+    touch-action: manipulation;
+  }
+
+  .topbar__burger:focus {
+    outline: none;
+  }
+
+  .topbar__burger:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
   }
 
   .topbar__burger span,
@@ -517,7 +546,16 @@ const emailHref = `mailto:${emailAddress}`;
     .topbar {
       grid-template-columns: 1fr auto;
       gap: 0.75rem 1rem;
-      padding: 1.25rem 1.25rem;
+      padding:
+        calc(1.25rem + env(safe-area-inset-top, 0px))
+        calc(1.25rem + env(safe-area-inset-right, 0px))
+        1.25rem
+        calc(1.25rem + env(safe-area-inset-left, 0px));
+    }
+
+    .topbar__brand {
+      position: relative;
+      z-index: 31;
     }
 
     .topbar__spacer {
@@ -529,20 +567,56 @@ const emailHref = `mailto:${emailAddress}`;
       justify-self: end;
     }
 
+    .topbar.is-menu-open,
+    .topbar--overlay.is-menu-open,
+    .topbar--overlay.is-menu-open :is(a, button) {
+      color: var(--text-primary);
+    }
+
     .topbar__nav {
-      display: none;
-      grid-column: 1 / -1;
-      justify-self: stretch;
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 0.75rem;
-      padding: 1rem 1.25rem;
-      background: color-mix(in srgb, var(--bg-primary) 96%, transparent);
-      border: 1px solid var(--border);
+      justify-content: center;
+      gap: 1.5rem;
+      padding:
+        calc(6rem + env(safe-area-inset-top, 0px))
+        calc(1.75rem + env(safe-area-inset-right, 0px))
+        calc(3rem + env(safe-area-inset-bottom, 0px))
+        calc(1.75rem + env(safe-area-inset-left, 0px));
+      background: var(--bg-primary);
+      border: 0;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(-10px);
+      transition:
+        opacity 0.28s ease,
+        transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s linear 0.28s;
     }
 
     .topbar__nav.is-open {
-      display: flex;
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+      transition:
+        opacity 0.28s ease,
+        transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s linear 0s;
+    }
+
+    .topbar__nav .topbar__item {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(2.4rem, 11vw, 3.5rem);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--text-primary);
     }
 
     .site-footer__top {
