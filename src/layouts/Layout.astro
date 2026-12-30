@@ -219,20 +219,30 @@ const emailHref = `mailto:${emailAddress}`;
       const header = document.querySelector<HTMLElement>('.topbar');
       const burger = document.querySelector<HTMLButtonElement>('.topbar__burger');
       const nav = document.getElementById('primary-nav');
+      let closeTimer: number | undefined;
 
       if (burger && nav) {
         const setOpen = (open: boolean) => {
+          window.clearTimeout(closeTimer);
           burger.setAttribute('aria-expanded', String(open));
-          nav.classList.toggle('is-open', open);
           header?.classList.toggle('is-menu-open', open);
-          document.body.style.overflow = open ? 'hidden' : '';
 
-          if (window.__solereLenis) {
-            if (open) {
-              window.__solereLenis.stop();
-            } else {
-              window.__solereLenis.start();
-            }
+          if (open) {
+            nav.classList.add('is-open');
+            requestAnimationFrame(() => {
+              requestAnimationFrame(() => {
+                nav.classList.add('is-visible');
+              });
+            });
+            document.body.style.overflow = 'hidden';
+            window.__solereLenis?.stop();
+          } else {
+            nav.classList.remove('is-visible');
+            document.body.style.overflow = '';
+            window.__solereLenis?.start();
+            closeTimer = window.setTimeout(() => {
+              nav.classList.remove('is-open');
+            }, 340);
           }
         };
 
@@ -249,7 +259,14 @@ const emailHref = `mailto:${emailAddress}`;
         });
 
         window.addEventListener('resize', () => {
-          if (window.innerWidth > 900) setOpen(false);
+          if (window.innerWidth > 900) {
+            window.clearTimeout(closeTimer);
+            burger.setAttribute('aria-expanded', 'false');
+            header?.classList.remove('is-menu-open');
+            nav.classList.remove('is-open', 'is-visible');
+            document.body.style.overflow = '';
+            window.__solereLenis?.start();
+          }
         });
       }
 
@@ -392,6 +409,8 @@ const emailHref = `mailto:${emailAddress}`;
   }
 
   .topbar__item {
+    position: relative;
+    isolation: isolate;
     font-size: var(--fs-ui);
     letter-spacing: 0.1em;
     font-style: normal;
@@ -574,14 +593,14 @@ const emailHref = `mailto:${emailAddress}`;
       color: var(--text-primary);
     }
 
-    /* Overlay plein écran bord à bord (sans bande) */
+    /* Overlay plein écran bord à bord (fermeture fluide sans coupure) */
     .topbar__nav {
       position: fixed;
       inset: 0;
       width: 100vw;
       height: 100dvh;
       z-index: 30;
-      display: flex;
+      display: none;
       flex-direction: column;
       align-items: flex-start;
       justify-content: center;
@@ -594,24 +613,21 @@ const emailHref = `mailto:${emailAddress}`;
       background: var(--bg-primary);
       border: 0;
       opacity: 0;
-      visibility: hidden;
       pointer-events: none;
-      transform: translateY(-8px);
+      transform: translate3d(0, -10px, 0);
       transition:
-        opacity 0.25s ease,
-        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-        visibility 0s linear 0.25s;
+        opacity 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .topbar__nav.is-open {
+      display: flex;
+    }
+
+    .topbar__nav.is-visible {
       opacity: 1;
-      visibility: visible;
       pointer-events: auto;
-      transform: translateY(0);
-      transition:
-        opacity 0.25s ease,
-        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-        visibility 0s linear 0s;
+      transform: translate3d(0, 0, 0);
     }
 
     /* Même style que les titres de sections : majuscule initiale, romain par défaut */
@@ -627,10 +643,20 @@ const emailHref = `mailto:${emailAddress}`;
       color: var(--text-primary);
     }
 
-    /* Seule la page active passe en italique */
+    /* Seule la page active passe en italique, avec marge à droite anti-crop */
     .topbar__nav .topbar__item.is-active,
     .topbar__nav .topbar__item.is-active :is(a, button) {
       font-style: italic;
+      padding-right: 0.28em;
+    }
+
+    .topbar__nav .topbar__item :is(.slot-link__clip, span) {
+      overflow: hidden;
+    }
+
+    .topbar__nav .topbar__item.is-active :is(.slot-link__clip, span) {
+      overflow: visible;
+      padding-right: 0.22em;
     }
 
     .site-footer__top {
