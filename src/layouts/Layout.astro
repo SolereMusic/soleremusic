@@ -394,6 +394,7 @@ const emailHref = `mailto:${emailAddress}`;
   .topbar__item {
     font-size: var(--fs-ui);
     letter-spacing: 0.1em;
+    font-style: normal;
   }
 
   .topbar__item.is-active {
@@ -573,17 +574,20 @@ const emailHref = `mailto:${emailAddress}`;
       color: var(--text-primary);
     }
 
+    /* Overlay plein écran bord à bord (sans bande) */
     .topbar__nav {
       position: fixed;
       inset: 0;
+      width: 100vw;
+      height: 100dvh;
       z-index: 30;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
       justify-content: center;
-      gap: 1.5rem;
+      gap: 1.35rem;
       padding:
-        calc(6rem + env(safe-area-inset-top, 0px))
+        calc(5.5rem + env(safe-area-inset-top, 0px))
         calc(1.75rem + env(safe-area-inset-right, 0px))
         calc(3rem + env(safe-area-inset-bottom, 0px))
         calc(1.75rem + env(safe-area-inset-left, 0px));
@@ -592,11 +596,11 @@ const emailHref = `mailto:${emailAddress}`;
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transform: translateY(-10px);
+      transform: translateY(-8px);
       transition:
-        opacity 0.28s ease,
-        transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-        visibility 0s linear 0.28s;
+        opacity 0.25s ease,
+        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        visibility 0s linear 0.25s;
     }
 
     .topbar__nav.is-open {
@@ -605,18 +609,28 @@ const emailHref = `mailto:${emailAddress}`;
       pointer-events: auto;
       transform: translateY(0);
       transition:
-        opacity 0.28s ease,
-        transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.25s ease,
+        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
         visibility 0s linear 0s;
     }
 
-    .topbar__nav .topbar__item {
+    /* Même style que les titres de sections : majuscule initiale, romain par défaut */
+    .topbar__nav .topbar__item,
+    .topbar__nav .topbar__item :is(a, button) {
       font-family: var(--font-display);
-      font-style: italic;
-      font-size: clamp(2.4rem, 11vw, 3.5rem);
+      font-style: normal;
+      font-weight: 400;
+      font-size: var(--fs-section);
+      line-height: 0.98;
       letter-spacing: -0.02em;
-      line-height: 1.1;
+      text-transform: none;
       color: var(--text-primary);
+    }
+
+    /* Seule la page active passe en italique */
+    .topbar__nav .topbar__item.is-active,
+    .topbar__nav .topbar__item.is-active :is(a, button) {
+      font-style: italic;
     }
 
     .site-footer__top {
